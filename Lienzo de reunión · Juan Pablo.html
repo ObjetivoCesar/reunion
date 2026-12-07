@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aroma de Montaña | Mesa de trabajo con Juan Pablo</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef2f3;--card:#fff;--ink:#14282e;--mut:#5a6b70;--line:#d3dcde;--acc:#1f6b5a;--accbg:#dcefe9;--warn:#a8650b;--warnbg:#fbeed5;--hd:#14282e;--hdt:#f2f6f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1d;--card:#172529;--ink:#e6eeee;--mut:#98aaae;--line:#2a3d42;--acc:#5fc2a8;--accbg:#183a33;--warn:#f0b35a;--warnbg:#3b2d12;--hd:#0a1214;--hdt:#e6eeee}}
+:root[data-theme="dark"]{--bg:#0f1a1d;--card:#172529;--ink:#e6eeee;--mut:#98aaae;--line:#2a3d42;--acc:#5fc2a8;--accbg:#183a33;--warn:#f0b35a;--warnbg:#3b2d12;--hd:#0a1214;--hdt:#e6eeee}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+a{color:var(--acc)}
+header{background:var(--hd);color:var(--hdt);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar{max-width:920px;margin:auto;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar b{font-family:Georgia,serif;font-size:17px;margin-right:auto}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:100%}
+nav a{color:var(--hdt);text-decoration:none;padding:6px 12px;border-radius:99px;font-size:14px;white-space:nowrap;border:1px solid transparent;opacity:.8}
+nav a.on{background:var(--acc);color:#fff;opacity:1}
+nav a.an{border-color:#ffffff33}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px}
+#acta,#clk{background:transparent;color:var(--hdt);border-color:#ffffff44;font-size:14px}
+main{max-width:920px;margin:auto;padding:20px 16px 60px}
+.tab{display:none}.tab.on{display:block}
+.hero{background:var(--hd);color:var(--hdt);border-radius:14px;padding:26px 22px;margin-bottom:18px}
+.hero small{opacity:.7;font-size:14px}
+.hero h1{font-size:clamp(24px,5vw,34px);margin:6px 0 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.box h3{font-size:17px;margin-bottom:6px}
+.box ul{margin:0;padding-left:18px}.box li{margin:3px 0}
+.rules{border-left:4px solid var(--warn);background:var(--warnbg)}
+h2.sec{font-size:22px;margin:26px 0 10px}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.topic>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.topic>summary::-webkit-details-marker{display:none}
+.topic>summary h3{font-size:18px;flex:1 1 220px}
+.topic[open]>summary{border-bottom:1px solid var(--line)}
+.chip{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--accbg);color:var(--acc);white-space:nowrap}
+.chip.p1{background:var(--warnbg);color:var(--warn);font-weight:600}
+.body{padding:14px 16px}
+.q{font-family:Georgia,serif;font-size:18px;margin:0 0 10px}
+.hyp{background:var(--accbg);border-radius:8px;padding:8px 12px;font-size:14.5px;margin:0 0 12px}
+.chk{display:flex;gap:9px;align-items:flex-start;margin:7px 0;cursor:pointer}
+.chk input{margin-top:5px;width:17px;height:17px;flex:none;accent-color:var(--acc)}
+.chk input:checked+span{color:var(--mut);text-decoration:line-through}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{min-height:76px;resize:vertical;margin-top:10px}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.row input{flex:1 1 200px}.row .ts{flex:0 0 96px}
+.links{margin-top:10px;font-size:14px}
+.links a{margin-right:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+th{background:var(--bg)}td.n,th.n{text-align:right;white-space:nowrap}
+.sc{overflow-x:auto;margin:10px 0 16px;border-radius:8px}
+td input{min-width:120px;padding:5px 7px}
+.back{display:inline-block;margin-bottom:12px}
+.note{font-size:14px;color:var(--mut)}
+.an h2{font-size:26px;margin-bottom:6px}
+@media print{header,button{display:none}}
+
+.an-head{display:flex;gap:12px;align-items:start;justify-content:space-between;flex-wrap:wrap}
+.an-head h2{flex:1 1 300px}
+.idea-panel{max-width:100%;margin:0 0 10px}
+.idea-panel:not([open]){margin-left:auto}
+.idea-panel[open]{flex:1 0 100%}
+.idea-panel>summary{display:block;width:max-content;max-width:100%;margin-left:auto;padding:7px 11px;cursor:pointer;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--acc);font-weight:650}
+.idea-panel>summary::-webkit-details-marker{display:none}
+.idea-panel>summary::before{content:"▸ ";}.idea-panel[open]>summary::before{content:"▾ "}
+.idea-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-top:8px}
+.idea-list>details{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.idea-list summary{cursor:pointer;font-weight:620}
+.idea-list p{margin:6px 0 0;font-size:14px}
+.eq-box{padding:14px 16px;margin:10px 0 18px}
+.eq-box h3{margin-bottom:4px}
+.eq-box .sc{margin-bottom:8px}
+.eq-table{min-width:480px}
+.eq-table tbody th{font-weight:550}
+.eq-table .eq-final th,.eq-table .eq-final td{background:var(--accbg);font-weight:700}
+.eq-bar{margin:7px 0 0;height:9px;display:block;border-radius:12px;background:var(--line);overflow:hidden}
+.eq-bar i{width:var(--share);height:100%;display:block;background:var(--acc)}
+.eq-key{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);margin-top:3px}
+.eq-box p{margin:9px 0}
+.eq-math{margin-top:10px}
+.eq-math summary{cursor:pointer;color:var(--acc);font-weight:630}
+@media print{.idea-panel{display:none}.eq-table{min-width:0}}
+
+.fin-topic{margin:11px 0}
+.fin-topic>summary{list-style:none;display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;min-height:44px;padding:5px 16px 5px 6px;border:1px solid var(--line);border-radius:25px;background:var(--accbg);color:var(--ink);font-weight:700;cursor:pointer}
+.fin-topic>summary::-webkit-details-marker{display:none}
+.fin-topic>summary::before{content:"▸";display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--card);color:var(--acc)}
+.fin-topic[open]>summary::before{content:"▾"}
+.fin-topic>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fin-content{margin-top:10px}
+.eq-layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:13px;align-items:start;margin:13px 0}
+.eq-layout .sc{margin:0}
+.eq-table{min-width:0}
+.eq-table td,.eq-table th{overflow-wrap:normal}
+.eq-chart{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.eq-chart h4{margin:0 0 12px}
+.eq-chart .eq-bar{height:14px}
+.eq-chart .eq-key{margin-bottom:11px}
+.eq-chart strong{display:block;font-size:20px}
+.asset-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.asset-form label{display:grid;gap:4px;font-size:14px}
+.asset-form input,.asset-form select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.asset-outputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:9px;margin-top:14px}
+.asset-outputs div{background:var(--accbg);padding:9px;border-radius:8px}
+.asset-outputs output{display:block;font-size:20px;font-weight:700}
+@media (max-width:720px){.eq-layout{grid-template-columns:minmax(0,1fr)}.eq-table{min-width:440px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><b>Aroma de Montaña · César y Juan Pablo</b><button id="acta" type="button">Descargar acuerdos</button>
+<button id="clk" type="button">Iniciar cronómetro</button></div>
+<div class="bar" style="padding-top:0"><nav id="nav">
+<a href="#guia" data-t="guia">Mesa de trabajo</a>
+<a class="an" href="#antecedentes" data-t="antecedentes">A · Antecedentes</a>
+<a class="an" href="#marca" data-t="marca">B · Marca y dominio</a>
+<a class="an" href="#cifras" data-t="cifras">C · Cifras y fases</a>
+<a class="an" href="#proyecciones" data-t="proyecciones">D · Proyecciones</a>
+</nav></div></header>
+
+<main>
+<!-- GUÍA -->
+<section class="tab" id="guia">
+<div class="hero"><small>Documento privado de trabajo · César Reyes y Juan Pablo</small>
+<h1>Cómo poner en marcha Aroma de Montaña y sumar al primer socio</h1>
+<p>Juan Pablo, quiero trabajar contigo en una ruta que podamos ejecutar. Propongo que hoy veamos cómo asegurar el terreno, bajo qué condiciones podemos incorporar socios y cómo explicarles cuándo podrían empezar a recibir ingresos.</p></div>
+<div class="grid">
+<div class="box"><h3>Qué queremos acordar hoy</h3><ul>
+<li>La ruta que vale la pena validar y los documentos que faltan.</li>
+<li>Qué podemos presentar en privado mientras formalizamos el terreno.</li>
+<li>El alcance, los honorarios y la fecha del primer encargo.</li></ul></div>
+<div class="box rules"><h3>Con qué límites trabajamos</h3><ul>
+<li>No cobramos ni ofrecemos derechos que aún no podemos respaldar.</li>
+<li>La inversión local no incluye la marca ni la franquicia.</li>
+<li>Los escenarios no son promesas de rendimiento ni una oferta.</li></ul></div>
+<div class="box"><h3>Documentos de respaldo</h3><p>Los anexos A–D están en las pestañas. Si necesitamos revisar un respaldo, podemos seleccionar un PDF de mi computador y descargar una copia durante la reunión.</p><p class="note">Los PDF no están incluidos ni se suben a Internet.</p></div>
+</div>
+<h2 class="sec">Decisiones de la reunión</h2>
+<div id="p1"></div>
+<h2 class="sec">Por revisar si queda tiempo</h2>
+<div id="p2"></div>
+
+<h2 class="sec">Preguntas y notas de los dos</h2>
+<div class="box"><textarea data-k="libres" placeholder="Preguntas, acuerdos y puntos por verificar…" style="margin-top:0;min-height:110px"></textarea></div>
+
+<h2 class="sec">Acuerdos y siguientes pasos</h2>
+<div class="sc"><table><tr><th>Acuerdo o pendiente</th><th>Responsable</th><th>Entregable, costo y fecha</th></tr>
+<tbody id="cierre"></tbody></table></div>
+<p class="note">Dejemos por escrito qué decidimos, quién lo hace y para cuándo. La propuesta por hitos separará honorarios y gastos de terceros. Las notas se guardan en este navegador si lo permite; El botón «Descargar acuerdos» crea una copia de texto. No se sincronizan ni incluyen PDFs.</p>
+</section>
+
+<!-- A -->
+<section class="tab an" id="antecedentes">
+<a class="back" href="#guia">← Volver a la mesa</a>
+<div class="an-head"><h2>Anexo A · Antecedentes de la sociedad</h2><details class="idea-panel"><summary>Ideas sueltas</summary><div class="box"><div class="idea-list"><details><summary>Título y sociedad no son lo mismo</summary><p>Separar el expediente de constitución de la escritura y del certificado registral vigente.</p></details><details><summary>Lo que falta formalizar</summary><p>Identificar el derecho exacto sobre el terreno, quién puede transferirlo o autorizar el uso y qué condición desbloquea el cierre.</p></details><details><summary>Obligaciones existentes</summary><p>Separar obligaciones personales, de la sociedad y del predio; cotejar garantías o gravámenes antes de incorporar aportes.</p></details></div><label>Otras ideas<textarea data-k="ideas-antecedentes" placeholder="Anotar algo para recordar…"></textarea></label><p class="note">Estas notas se guardan solo en este navegador, si lo permite, y no se incluyen en la descarga de acuerdos.</p></div></details></div>
+<div class="box pdfs" style="margin:12px 0">
+<label>PDF de respaldo (opcional) <input type="file" accept=".pdf,application/pdf" multiple></label>
+<div class="pdf-links" aria-live="polite"></div></div>
+<p class="note">Antecedentes disponibles para la revisión conjunta.</p>
+<div class="box"><ul>
+<li>Tenemos el Acto Constitutivo, el anexo de legalidad y las razones de inscripción del <b>24 de octubre de 2023</b>.</li>
+<li>Capital suscrito: <b>USD 10.000</b>, en <b>10.000 acciones ordinarias nominativas de USD 1</b>.</li>
+<li>La inscripción de nombramiento de 2023 identifica a César como gerente general.</li>
+<li>Son antecedentes de constitución: no certifican que no haya cambios posteriores.</li></ul></div>
+<div class="box rules" style="margin-top:12px"><ul>
+<li>Contrastemos el expediente societario con el título del predio para precisar <b>qué derecho falta adquirir, quién lo puede transferir y cómo se cierra</b>.</li>
+<li>El certificado actualizado del Registro queda por verificar.</li>
+<li>Marca, activos, facultades y presupuesto no son lo mismo.</li></ul></div>
+</section>
+
+<!-- B -->
+<section class="tab an" id="marca">
+<a class="back" href="#guia">← Volver a la mesa</a>
+<div class="an-head"><h2>Anexo B · Tres funciones sin mezclar</h2><details class="idea-panel"><summary>Ideas sueltas</summary><div class="box"><div class="idea-list"><details><summary>Marca fuera de la inversión local</summary><p>Verificar al titular inscrito. Licenciar el uso a la operadora sin confundirlo con una cesión o con derechos sobre futuras sedes.</p></details><details><summary>Objetivo factura servicios</summary><p>Separar ERP, web, gestión comercial y marketing del derecho de uso de marca. Definir prestaciones, cobro, acceso y salida.</p></details><details><summary>Dominio y reservas</summary><p>Mantener un dominio controlado por el titular. Definir quién maneja y puede exportar datos y reservas de cada sede.</p></details></div><label>Otras ideas<textarea data-k="ideas-marca" placeholder="Anotar algo para recordar…"></textarea></label><p class="note">Estas notas se guardan solo en este navegador, si lo permite, y no se incluyen en la descarga de acuerdos.</p></div></details></div>
+<div class="box pdfs" style="margin:12px 0">
+<label>PDF de respaldo (opcional) <input type="file" accept=".pdf,application/pdf" multiple></label>
+<div class="pdf-links" aria-live="polite"></div></div>
+<div class="sc"><table><tr><th>Función</th><th>Propuesta de César</th><th>Pregunta a resolver</th></tr>
+<tr><td><b>Sociedad de activos Loja</b></td><td>Titular de bienes físicos y construcciones, incluida la infraestructura de la cafetería. Cobra canon por casa ocupada. No la marca.</td><td>¿Adquiere el predio, recibe aporte o asegura otro derecho de uso? ¿Qué derecho efectivo compra el socio?</td></tr>
+<tr><td><b>Operadora turística Loja</b></td><td>Contrata personal, opera y mantiene la hacienda. Factura entradas, alojamiento, paquetes y cafetería en su fase, con cuentas separadas. Los socios locales podrían participar también aquí, con porcentajes por definir.</td><td>¿Quién factura, asume operación y paga el arriendo? ¿Socio en acciones de la operadora o reparto contractual? ¿Qué se descuenta antes de repartir?</td></tr>
+<tr><td><b>César / titular de la marca</b></td><td>Marca y franquicia bajo su control, fuera de los socios de Loja.</td><td>Verificar titular inscrito. ¿Licenciar a la operadora o usar una entidad de marca controlada por César? No ceder a una sociedad con socios por defecto.</td></tr></table></div>
+<div class="box"><ul>
+<li><b>Cesión</b> cambia el titular; <b>licencia</b> autoriza el uso. Revisemos el título marcario. SENADI: <a href="https://www.derechosintelectuales.gob.ec/licencias-de-uso/" target="_blank" rel="noopener">licencias de uso</a> y <a href="https://www.derechosintelectuales.gob.ec/transferencias/" target="_blank" rel="noopener">transferencias</a>.</li>
+<li><b>Objetivo como proveedor, no como socio por defecto:</b> la operadora contrata web, ERP, posicionamiento, campañas y gestión comercial por WhatsApp. Los pagos de clientes llegan a la operadora local; Objetivo factura sus servicios, también al piloto. Los socios de Paltas no adquieren derechos sobre la marca, la plataforma ni futuras sedes por invertir en el piloto.</li>
+<li><b>Web replicable:</b> un dominio de marca conservado por el titular, con rutas por sede (<code>/loja</code>, <code>/cuenca</code>); no implica que ya se compró. Definir quién controla dominio, contenidos, código y licencias, y qué pasa con datos y reservas si termina el acuerdo. El desarrollo del ERP y la venta de franquicias no forman parte de este encargo inicial.</li></ul></div>
+<textarea data-k="notaB" placeholder="Estructura elegida / marca y dominio / separación de datos y salida…"></textarea>
+</section>
+
+<!-- C -->
+<section class="tab an" id="cifras">
+<a class="back" href="#guia">← Volver a la mesa</a>
+<div class="an-head"><h2>Anexo C · Cifras, caja y fases</h2><details class="idea-panel"><summary>Ideas sueltas</summary><div class="box"><div class="idea-list"><details><summary>No duplicar el objetivo cero</summary><p>Los USD 45.000 son una hipótesis. Confirmar qué derecho o activo comprarían y qué partidas irían aparte.</p></details><details><summary>Caja libre por hito</summary><p>No equiparar aportes firmados con dinero disponible ni usar pagos contra entrega como si ya estuvieran cobrados.</p></details><details><summary>Apertura por fases</summary><p>El sendero es un primer hito; no supone que toda la hacienda esté abierta ni que las casas o la cafetería estén habilitadas.</p></details></div><label>Otras ideas<textarea data-k="ideas-cifras" placeholder="Anotar algo para recordar…"></textarea></label><p class="note">Estas notas se guardan solo en este navegador, si lo permite, y no se incluyen en la descarga de acuerdos.</p></div></details></div>
+<div class="box pdfs" style="margin:12px 0">
+<label>PDF de respaldo (opcional) <input type="file" accept=".pdf,application/pdf" multiple></label>
+<div class="pdf-links" aria-live="polite"></div></div>
+<div class="box"><b>Meta comercial:</b> 12 × USD 100.000 + 6 × USD 250.000 = <b>USD 2.700.000 brutos</b> si se colocan todas. No es avalúo, valor de la S.A.S., capital suscrito ni porcentaje por unidad, ni plata comprometida.</div>
+<h3 style="margin-top:16px">Cuadro de caja</h3>
+<div class="sc"><table><tr><th>Rubro</th><th class="n">USD</th><th>Estado</th></tr>
+<tr><td>Objetivo cero: derechos / compra de sociedad</td><td class="n">45.000</td><td>Hipótesis. Confirmar qué incluye (Martha, titularidad, activos, papeles).</td></tr>
+<tr><td>Adecuaciones y puesta en marcha</td><td class="n">80.000</td><td>Estimación global: senderos, parqueadero, entrada, baños, descansos y cafetería.</td></tr>
+<tr><td>Primera unidad estándar</td><td class="n">25.000</td><td>Alternativa A.</td></tr>
+<tr><td>Primera unidad de lujo</td><td class="n">60.000</td><td>Alternativa B: sustituye a la estándar.</td></tr>
+<tr><td>Lanzamiento, medios y actividades</td><td class="n">4.000</td><td>Estimación.</td></tr>
+<tr><td>Dos personas fijas, primer año</td><td class="n">16.000</td><td>Supuesto de caja, no nómina validada.</td></tr>
+<tr><td>Intereses, mora, deudas urgentes</td><td class="n">—</td><td>Por confirmar.</td></tr>
+<tr><td>Abogado, trámites, impuestos, contingencia</td><td class="n">—</td><td>Por confirmar. <b>Aquí entra la cotización de Juan Pablo.</b></td></tr></table></div>
+<p><b>Subtotal ilustrativo sin doble conteo:</b> USD <b>170.000</b> con una estándar; <b>205.000</b> con una de lujo; <b>230.000</b> con ambas. No incluye filas sin monto. No es el desembolso inicial.</p>
+<h3 style="margin-top:16px">Ejemplo de un aporte de USD 100.000</h3>
+<div class="box">5.000 iniciales + 20.000 después + 40.000 a seis meses + 35.000 al entregar. Son <b>5.000 de caja al inicio</b>, 65.000 acumulados antes de la entrega y 35.000 contingentes. Dos contratos así dan 10.000 iniciales, no 200.000.</div>
+<h3 style="margin-top:16px">Dos relojes</h3>
+<div class="box">Fecha de arranque y tope del programa, por un lado; fecha de firma, habilitación y entrega de cada socio, por otro. Marzo de 2027 es el objetivo del sendero, no el inicio de todos los contratos. Si el programa arranca en diciembre de 2026 y dura 18 meses, vence en junio de 2028: quien firme en marzo tendría unos <b>15</b> meses, no 13. Para que queden 13, el tope sería <b>abril de 2028</b>. No ofrecer 18 ni 13 meses sin ruta crítica y fondos.</div>
+<h3 style="margin-top:16px">Fases</h3>
+<div class="sc"><table><tr><th>Fase</th><th>Hito de salida</th></tr>
+<tr><td>0. Titularidad y cierre</td><td>Derecho o uso y firmantes habilitados; caja mínima separada. Aportes solo si se cumplen condiciones y se desembolsan.</td></tr>
+<tr><td>1. Senderos (marzo de 2027, objetivo)</td><td>Albarradas, acceso, agua/baños y seguridad operativa. Pases USD 10 / 30 / 100 previstos.</td></tr>
+<tr><td>2. Primeras unidades y mejoras</td><td>Obra por tramos; cafetería, miradores, monumentos y camping en su fase.</td></tr>
+<tr><td>3. Colocaciones siguientes</td><td>Hitos, caja y demanda comprobados.</td></tr></table></div>
+<div class="box rules"><b>Seguridad bancaria y regla operativa:</b> diferenciar preaprobación, contrato de crédito con el aportante, obligación exigible entre privados y garantía bancaria a favor del proyecto. Una promesa de pedir crédito no financia la obra. No contemos con pagos contra entrega para concluir obras sin un respaldo válido.</div>
+</section>
+
+<!-- D -->
+<section class="tab an" id="proyecciones">
+<a class="back" href="#guia">← Volver a la mesa</a>
+<div class="an-head"><h2>Anexo D · Capacidad, canon y punto de equilibrio</h2><details class="idea-panel"><summary>Ideas sueltas</summary><div class="box"><div class="idea-list"><details><summary>Casa-noche y persona-noche</summary><p>Convertir según la mezcla de casas y el tamaño real de los grupos, no según el aforo máximo.</p></details><details><summary>El 50/50 no es del retiro</summary><p>USD 200 ilustrativos por estándar ocupada para activos; USD 500 ilustrativos por 360, por validar. En paquetes, imputar el canon una sola vez.</p></details><details><summary>Punto de equilibrio no es primer reparto</summary><p>Antes de distribuir hay que mirar caja, reservas, obligaciones e impuestos. Probar temporada baja y disponibilidad para cada retiro.</p></details></div><label>Otras ideas<textarea data-k="ideas-proyecciones" placeholder="Anotar algo para recordar…"></textarea></label><p class="note">Estas notas se guardan solo en este navegador, si lo permite, y no se incluyen en la descarga de acuerdos.</p></div></details></div>
+<div class="box pdfs" style="margin:12px 0">
+<label>PDF de respaldo (opcional) <input type="file" accept=".pdf,application/pdf" multiple></label>
+<div class="pdf-links" aria-live="polite"></div></div>
+<p class="note">Escenarios para revisar juntos. Son hipótesis del negocio, no compromisos de ocupación o rentabilidad.</p>
+<details class="fin-topic" name="anexo-d"><summary>Punto de equilibrio</summary><div class="fin-content"><section class="box eq-box" aria-labelledby="eq-title">
+<h3 id="eq-title">Punto de equilibrio operativo: capacidad que ocuparían los retiros</h3>
+<p><b>La pregunta:</b> ¿cuántas noches de retiro tiene que vender la operadora para no perder en este ejercicio anual?</p>
+<p class="note"><b>Partimos de USD 200.000 de costos fijos hipotéticos</b> (ya incluyen USD 120.000 de nómina). En el segundo escenario, las otras líneas dejan USD 60.000 <b>después de sus costos variables</b>. No son ventas ni se suman a los costos fijos. No son cifras comprobadas.</p>
+<div class="eq-layout"><div class="sc"><table class="eq-table" aria-label="Comparación de dos escenarios de punto de equilibrio"><thead>
+<tr><th scope="col">Indicador anual</th><th scope="col">Solo retiros</th><th scope="col">Retiros + otras líneas</th></tr></thead><tbody>
+<tr><th scope="row">Costos fijos a cubrir</th><td>USD 200.000</td><td>USD 200.000</td></tr>
+<tr><th scope="row">Margen de otras líneas (no ventas)</th><td>USD 0</td><td>USD 60.000</td></tr>
+<tr><th scope="row">Margen que deben aportar los retiros</th><td>USD 200.000</td><td>USD 140.000</td></tr>
+<tr><th scope="row">Ventas de retiros necesarias para equilibrar (no ventas totales)</th><td>USD 1.000.000</td><td>USD 700.000</td></tr>
+<tr><th scope="row">Noches-persona de retiros</th><td>5.000</td><td>3.500</td></tr>
+<tr><th scope="row">Noches-casa equivalentes (redondeo al alza)</th><td>834 de 6.570</td><td>584 de 6.570</td></tr>
+<tr class="eq-final"><th scope="row">Capacidad usada por retiros</th><td>12,7%</td><td>8,9%</td></tr>
+</tbody></table></div><div class="eq-chart" aria-label="Capacidad teórica anual utilizada por los retiros">
+<h4>Del 100% de capacidad anual</h4>
+<span>Solo retiros</span><strong>12,7%</strong><span class="eq-bar" aria-hidden="true"><i style="--share:12.7%"></i></span><span class="eq-key" aria-hidden="true"><span>0%</span><span>100%</span></span>
+<span>Con margen de otras líneas</span><strong>8,9%</strong><span class="eq-bar" aria-hidden="true"><i style="--share:8.9%"></i></span><span class="eq-key" aria-hidden="true"><span>0%</span><span>100%</span></span>
+<p class="note">El resto es capacidad no asignada a retiros en el ejercicio, no disponibilidad confirmada.</p></div></div>
+<p><b>La cuenta:</b> cada noche-persona de retiro deja USD 40 tras sus costos variables. Si otras líneas dejan USD 60.000, quedan USD 140.000 por cubrir: 140.000 ÷ 40 = 3.500 noches-persona. El 8,9% muestra solo la capacidad que usarían esos retiros, no la ocupación total.</p>
+<details class="eq-math"><summary>Ver supuestos y cálculo</summary><ul>
+<li>Inventario anual: 18 casas × 365 días = 6.570 noches-casa teóricas, antes de cierres y mantenimiento. A 4 huéspedes por estándar ocupada y 10 por 360, la mezcla aproximada de dos noches estándar por una 360 da 6 huéspedes por casa ocupada.</li>
+<li>USD 200 por noche-persona × 20% de margen de contribución = USD 40, después de costos variables, incluido el canon imputado al retiro. No sumar otra vez ese canon ni los USD 120.000 de nómina ya incluidos en los costos fijos del ejercicio.</li>
+<li>Noches-persona al equilibrio = (costos fijos − contribución de las otras líneas) ÷ USD 40. Las ventas mostradas son solo de retiros: noches-persona × USD 200. No se infieren las ventas de otras líneas a partir de su margen. El resultado operativo del ejercicio es cero en ambos escenarios.</li>
+<li>Si las 3.500 noches-persona se atienden solo en casas estándar: 875 noches-casa de 4.380, o 20,0% de esa gama. Para validar el caso, cruzar por mes las noches de retiros y las reservas directas con capacidad habilitada por gama. El canon de las 360 sigue por definir.</li>
+</ul></details></section>
+</div></details>
+<details class="fin-topic" name="anexo-d"><summary>¿Qué deja la empresa de activos?</summary><div class="fin-content"><div class="box" id="asset-model">
+<h3>¿Cuánto deja una casa en el año?</h3>
+<p>Calculamos solo el canon de la sociedad de activos, cualquiera sea el canal por el que se vende la noche. <b>USD 200 estándar (6 plazas) y USD 500 residencia 360 (12 plazas)</b>, fijos en este ejercicio. Son supuestos para revisar, no tarifas pactadas.</p>
+<div class="asset-form">
+<label>Ocupación estándar (%)<input id="asset-occ" data-k="calc-occ6" type="number" min="0" max="100" step="any" value="20"></label>
+<label>Ocupación residencia 360 (%)<input id="asset-occ360" data-k="calc-occ12" type="number" min="0" max="100" step="any" value="20"></label>
+<label>Seguro anual por estándar (USD)<input id="asset-ins6" data-k="calc-ins6" type="number" min="0" step="any" placeholder="Sin cotizar"></label>
+<label>Seguro anual por residencia 360 (USD)<input id="asset-ins12" data-k="calc-ins12" type="number" min="0" step="any" placeholder="Sin cotizar"></label>
+<label>Ahorro anual de reposición por estándar (USD)<input id="asset-res6" data-k="calc-res6" type="number" min="0" step="any" value="2000"></label>
+<label>Ahorro anual de reposición por 360 (USD)<input id="asset-res12" data-k="calc-res12" type="number" min="0" step="any" placeholder="Por definir"></label>
+</div>
+<div class="sc"><table aria-label="Canon anual y caja por unidad"><tr><th>Por una casa, no por todo el proyecto</th><th>Estándar</th><th>Residencia 360</th></tr>
+<tr><th scope="row">Canon máximo teórico (365 noches)</th><td>USD 73.000</td><td>USD 182.500</td></tr>
+<tr><th scope="row">Noches ocupadas en este escenario</th><td id="asset-n6">73</td><td id="asset-n12">73</td></tr>
+<tr><th scope="row">Canon bruto anual</th><td id="asset-g6">USD 14.600</td><td id="asset-g12">USD 36.500</td></tr>
+<tr><th scope="row">Después de apartar la reserva; aún sin seguro</th><td id="asset-pr6">USD 12.600</td><td id="asset-pr12">Por completar</td></tr>
+<tr class="eq-final"><th scope="row">Saldo después de reserva y seguro; antes de otros cargos</th><td id="asset-net6">Por completar</td><td id="asset-net12">Por completar</td></tr>
+<tr><th scope="row">% del aporte de referencia (solo comparación)</th><td id="asset-y6">Por completar</td><td id="asset-y12">Por completar</td></tr>
+</table></div>
+<p id="asset-target" class="note"></p>
+<p class="note">Para la comparación usamos aportes de USD 100.000 y USD 250.000. Ese porcentaje no es una rentabilidad del socio: faltan otros gastos, impuestos, deuda y la regla real de reparto. No se descuenta depreciación contable de este saldo de caja.</p>
+<details class="eq-math"><summary>¿Quién paga y qué cubre el seguro?</summary>
+<p>Para el modelo, imputemos a <b>activos</b> la póliza patrimonial de las construcciones y a la <b>operadora</b> la responsabilidad civil de la actividad. Juan Pablo y el corredor deben verificar quién contrata, paga y figura como asegurado o beneficiario. Si la operadora asume la prima patrimonial por contrato, registremos el costo una sola vez.</p>
+<p>La póliza protege frente a daños cubiertos, con suma asegurada, exclusiones y deducible; <b>no asegura el aporte, la ocupación ni el retorno</b>. Pedir cotización y revisar qué riesgos admite para el predio y cómo valora la reposición. <a href="https://www.zurichseguros.com.ec/transparencia-informacion/glosario" target="_blank" rel="noopener">Referencia sobre condiciones de póliza</a>.</p>
+</details>
+
+<details class="eq-math"><summary>¿Cuánto hay que guardar para reponer una casa en 25 años?</summary>
+<p>El <b>fondo de reposición</b> separa dinero real. La depreciación es un registro contable distinto. Para simular cualquiera de las dos gamas, selecciona cuál quieres probar y escribe cuánto costaría <em>reconstruirla hoy</em>, sin terreno ni precio de venta.</p>
+<div class="asset-form">
+<label>Tipo de casa<select id="asset-rtype"><option value="6">Estándar</option><option value="12">Residencia 360</option></select></label>
+<label>Reconstrucción hoy (USD)<input id="asset-now" data-k="calc-now" type="number" min="0" step="any" value="50000"></label>
+<label>Rendimiento anual neto supuesto (%)<input id="asset-rate" data-k="calc-rate" type="number" min="-99" max="100" step="any" value="4"></label>
+<label>Alza anual del costo de reconstrucción (%)<input id="asset-infl" data-k="calc-infl" type="number" min="-99" max="100" step="any" value="3"></label>
+</div>
+<div class="asset-outputs" aria-live="polite">
+<div>Aportes sin interés<output id="asset-simple">—</output></div>
+<div>Fondo con interés compuesto<output id="asset-future">—</output></div>
+<div>Reconstrucción en 25 años<output id="asset-rebuild">—</output></div>
+<div>Aporte anual para alcanzar la meta<output id="asset-needed">—</output></div>
+<div>Diferencia del fondo frente a la meta<output id="asset-gap">—</output></div></div>
+<p class="note">USD 50.000, 4% y 3% son ejemplos editables, no presupuestos ni tasas contratadas. Al cambiar de gama, valida el costo de reconstrucción. Aportes iguales al fin de cada año, sin capital inicial; comparar valores nominales al año 25. <a href="https://www.investor.gov/financial-tools-calculators/calculators/calculadora-de-interes-compuesto" target="_blank" rel="noopener">Referencia sobre interés compuesto</a>.</p>
+</details>
+</div>
+</div></details>
+<details class="fin-topic" name="anexo-d"><summary>Capacidad y canon por tipo de casa</summary><div class="fin-content"><h3>Capacidad a régimen completo</h3>
+<div class="sc"><table><tr><th>Tipo</th><th class="n">Casas</th><th class="n">Plazas por casa</th><th class="n">Huéspedes por casa ocupada</th><th class="n">Noches-casa/año</th><th class="n">Noches-persona/año</th></tr>
+<tr><td>Estándar</td><td class="n">12</td><td class="n">6</td><td class="n">4</td><td class="n">4.380</td><td class="n">17.520</td></tr>
+<tr><td>Residencias 360</td><td class="n">6</td><td class="n">12</td><td class="n">10</td><td class="n">2.190</td><td class="n">21.900</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>18</b></td><td class="n">144 plazas</td><td class="n">6 promedio</td><td class="n"><b>6.570</b></td><td class="n"><b>39.420</b></td></tr></table></div>
+<p class="note">Techo teórico con plazas de diseño llenas: 52.560 noches-persona/año. Los huéspedes por casa son supuestos, no datos observados.</p>
+<h3>Canon y margen de la operadora</h3>
+<div class="box"><ul>
+<li>El <b>50/50</b> aplica solo al valor de referencia del alojamiento. Ejemplo estándar: referencia USD 400 por casa-noche ocupada, USD 200 de canon a la sociedad de activos. Si la operadora vende esa noche a USD 300, le quedan USD 100 antes de limpieza, comisiones y demás costos.</li>
+<li>El canon es por casa ocupada, no por huésped ni renta anual garantizada. El 50/50 no se aplica al paquete turístico completo.</li>
+<li><b>Canon ilustrativo de la 360: USD 500 por casa-noche ocupada</b>, por su ubicación y categoría. No es la tarifa al huésped ni un canon contractual.</li>
+<li>Validemos con el contador y Juan Pablo los efectos entre ambas empresas.</li></ul></div>
+<div class="box" style="margin-top:12px"><h3>¿Cuánto le tocaría a cada inversionista?</h3>
+<p>El canon por casa no es el reparto por socio. Si los derechos son proporcionales, la cuenta sería <b>monto aprobado para distribuir × porcentaje económico del socio</b>. Si Juan Pablo propone un derecho ligado a una unidad u otra regla, cambia la cuenta. No tenemos definido cuál aplica.</p>
+<div class="asset-form">
+<label>Monto anual que la sociedad apruebe repartir (USD)<input id="asset-dist" type="number" min="0" step="any" placeholder="Supuesto por ingresar"></label>
+<label>Participación económica de un socio (%)<input id="asset-share" type="number" min="0" max="100" step="any" placeholder="Supuesto por ingresar"></label></div>
+<div class="asset-outputs"><div>Pago anual ilustrativo con reparto proporcional<output id="asset-invest" aria-live="polite">Por definir</output></div></div></div>
+</div></details>
+<details class="fin-topic" name="anexo-d"><summary>Primer reparto y otras fuentes de ingresos</summary><div class="fin-content"><div class="box"><ul>
+<li><b>Primer reparto:</b> hipótesis por validar después de cubrir costos, reservas, obligaciones e impuestos. No hay fecha ni importe acordados.</li>
+<li><b>Alojamiento:</b> reservas directas, Booking, Despegar y operadores son canales, no ventas adicionales por la misma noche.</li>
+<li><b>Operadora:</b> retiros y experiencias, entradas y cafetería cuando esté habilitada. No contar aparte algo ya incluido en un paquete.</li>
+<li><b>Entradas:</b> USD 5 niños, USD 10 adultos, USD 5 adultos mayores, referencias por validar. Un canje de pase anticipado no es otra venta.</li>
+<li><b>Más adelante:</b> camping sujeto a habilitación; caballos fuera del escenario base.</li>
+</ul><textarea data-k="retorno" placeholder="Hipótesis de reparto y pendientes…"></textarea></div>
+</div></details>
+</section>
+</main>
+
+<script>
+var P1=[{"t": "1. Asegurar el terreno (objetivo cero)", "w": ["Legal"], "q": "Juan Pablo, ¿qué derecho necesitamos asegurar sobre el terreno y cuál es la ruta más corta que podemos ejecutar?", "h": "Partamos de los documentos disponibles. Quiero distinguir lo que ya consta en el expediente de lo que todavía hay que adquirir o formalizar.", "c": ["Identifiquemos el derecho exacto, quién puede transferirlo y qué documentos faltan.", "Revisemos qué cubrirían los USD 45.000. Es una hipótesis, no un precio confirmado.", "Comparemos regularizar la sociedad existente con constituir una nueva. Comprar acciones no equivale a comprar el terreno."], "l": [["antecedentes", "Anexo A"], ["cifras", "Anexo C"]]}, {"t": "2. Separar activos, operación y marca", "w": ["Legal", "Tributario"], "q": "¿Qué estructura nos permite asegurar el terreno, incorporar socios y operar sin mezclar riesgos ni derechos?", "h": "Mi punto de partida es una sociedad para los activos, una operadora turística para Loja y la marca y la franquicia bajo mi control, fuera de la participación local. Revisemos juntos dónde conviene cambiar la estructura y por qué.", "c": ["Definamos cómo se incorpora el terreno: compra, aporte o derecho de uso.", "Aclaremos en qué sociedad participa el socio y con qué derechos. Evaluemos el alcance real de la separación y las garantías.", "Definamos quién licencia la marca y cómo contrata y factura Objetivo sus servicios, sin confundirlos con la licencia.", "Confirmemos qué hay que negociar con acreedores y qué obligaciones o gravámenes condicionan el cierre."], "l": [["marca", "Anexo B"], ["antecedentes", "Anexo A"]]}, {"t": "3. Abrir la conversación con el primer socio", "w": ["Legal", "Comercial"], "q": "Mientras cerramos la situación del terreno, ¿qué puedo presentar en privado y cuándo sería viable firmar o recibir fondos?", "c": ["Comparemos una expresión de interés no vinculante con un acuerdo condicionado. No son caja disponible.", "Definamos quién firma y recibe, qué condición habilita el pago y qué respaldo o devolución procede si no se cierra.", "Acordemos qué compra el socio: acciones nuevas, acciones existentes o un derecho contractual. Distingamos participación societaria de propiedad directa.", "Probemos el control y la protección del minoritario con 1, 6 y 18 aportes: votos, mayorías, preferencia y decisiones reservadas."], "l": [["cifras", "Anexo C"], ["marca", "Anexo B"]]}, {"t": "4. Responder al inversionista: ¿cuándo empiezo a ganar?", "w": ["Tributario", "Financiero", "Legal"], "q": "¿Cómo le explicamos a un socio cuándo podría recibir su primer pago, de dónde saldría y en cuánto tiempo podría recuperar su inversión?", "h": "No busco prometer una fecha ni un rendimiento. Quiero separar la fecha de aporte, el inicio de operación, el primer reparto posible y la recuperación del capital.", "c": ["Separemos el canon que cobra la sociedad de activos de lo que puede distribuir al socio, y de las utilidades de la operadora.", "Por cada escenario, anotemos ocupación y tarifas, costos, reservas, obligaciones e impuestos, y caja que quedaría disponible para distribuir.", "Acordemos quién valida los supuestos y quién autoriza un reparto. Incorporemos escenario bajo, base y alto sin retornos garantizados."], "l": [["proyecciones", "Anexo D"], ["cifras", "Anexo C"]]}, {"t": "5. Acordar el primer encargo profesional", "w": ["César", "Juan Pablo"], "q": "Juan Pablo, quiero contar contigo para este trabajo. ¿Qué alcance, honorarios y plazo propones para una primera fase que aclare la viabilidad legal y tributaria?", "h": "Hoy me gustaría acordar el alcance del encargo, no pedirte que resuelvas todo en la reunión. Una vez acordadas las condiciones, arrancamos con el diagnóstico y los pasos para incorporar al primer socio.", "c": ["Definamos entregable, documentos, responsable, presupuesto, forma de pago y fecha.", "Separemos honorarios de gastos de terceros y definamos qué requiere validar con el contador.", "Identifiquemos qué se cotiza en una segunda fase: estructuras, contratos, trámites y cierre con el primer socio."], "l": [["cifras", "Anexo C"]]}];
+var P2=[{"t": "6. Fechas, plazos y respaldo bancario", "w": ["Legal", "Financiero"], "q": "¿Qué plazo de entrega podríamos sostener y qué respaldo efectivo tendría cada desembolso?", "c": ["Distingamos tope del programa de fecha contractual por socio.", "Validemos ruta crítica y fondos antes de ofrecer plazos.", "Separemos cartas de interés, preaprobaciones, garantías y dinero disponible.", "Mantengamos los depósitos restringidos y pagos contra entrega separados de la caja libre."], "l": [["cifras", "Anexo C"]]}];
+var CIERRE=["Derecho sobre el terreno y documentos por validar", "Estructura, marca y contratos entre partes", "Qué podemos presentar y condiciones para recibir al primer socio", "Primer reparto posible, recuperación del capital y validación tributaria", "Primer encargo: entregable, honorarios, pagos y fecha", "Otros pendientes y próxima revisión"];
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function topic(o,i,p){var h='<details class="topic"'+(p==1&&i==0?' open':'')+'><summary><h3>'+esc(o.t)+'</h3>';
+if(p==1)h+='<span class="chip p1">Prioridad 1</span>';
+o.w.forEach(function(x){h+='<span class="chip">'+x+'</span>'});
+h+='</summary><div class="body"><p class="q">'+esc(o.q)+'</p>';
+if(o.h)h+='<p class="hyp">'+esc(o.h)+'</p>';
+o.c.forEach(function(x){h+='<label class="chk"><input type="checkbox"><span>'+esc(x)+'</span></label>'});
+h+='<textarea placeholder="Notas de la conversación…"></textarea><div class="row"><input type="text" placeholder="Decisión y responsable"><input class="ts" type="text" placeholder="mm:ss"><button type="button" class="mk">Marcar tiempo</button></div>';
+if(o.l.length){h+='<div class="links">Consultar: ';o.l.forEach(function(x){h+='<a href="#'+x[0]+'">'+x[1]+'</a>'});h+='</div>'}
+return h+'</div></details>'}
+document.getElementById("p1").innerHTML=P1.map(function(o,i){return topic(o,i,1)}).join("");
+document.getElementById("p2").innerHTML=P2.map(function(o,i){return topic(o,i,2)}).join("");
+document.getElementById("cierre").innerHTML=CIERRE.map(function(x){return '<tr><td>'+x+'</td><td><input type="text"></td><td><input type="text" style="min-width:180px"></td></tr>'}).join("");
+
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var fields=document.querySelectorAll("textarea,input:not([type=file])");
+fields.forEach(function(el,i){el.dataset.k=el.dataset.k||("f"+i);var v=store.get("aroma-mesa-jp-"+el.dataset.k);
+if(v!==null){if(el.type=="checkbox")el.checked=v=="1";else el.value=v}
+el.addEventListener("input",function(){store.set("aroma-mesa-jp-"+el.dataset.k,el.type=="checkbox"?(el.checked?"1":"0"):el.value)})});
+
+var t0=parseInt(store.get("aroma-mesa-jp-t0")||"0",10),clk=document.getElementById("clk");
+function fmt(ms){var s=Math.floor(ms/1000),m=Math.floor(s/60);s=s%60;var h=Math.floor(m/60);m=m%60;return (h?h+":":"")+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function tick(){if(t0)clk.textContent="⏱ "+fmt(Date.now()-t0)+" · reiniciar"}
+if(t0){tick();setInterval(tick,1000)}
+clk.onclick=function(){if(t0&&!confirm("¿Reiniciar el cronómetro?"))return;t0=Date.now();store.set("aroma-mesa-jp-t0",String(t0));tick();if(!window._i)window._i=setInterval(tick,1000)};
+document.addEventListener("click",function(e){if(e.target.classList.contains("mk")){var ts=e.target.parentNode.querySelector(".ts");
+ts.value=t0?fmt(Date.now()-t0):new Date().toTimeString().slice(0,5);ts.dispatchEvent(new Event("input"))}});
+
+var tabs=document.querySelectorAll(".tab"),links=document.querySelectorAll("#nav a");
+function route(){var h=location.hash.slice(1)||"guia";if(!document.getElementById(h))h="guia";
+tabs.forEach(function(t){t.classList.toggle("on",t.id==h)});links.forEach(function(a){a.classList.toggle("on",a.dataset.t==h)});window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+function download(url,name){var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();}
+document.querySelectorAll(".pdfs").forEach(function(box){
+ var input=box.querySelector("input"), out=box.querySelector(".pdf-links"), urls=[];
+ input.addEventListener("change",function(){
+  urls.forEach(function(u){URL.revokeObjectURL(u);});urls=[];out.replaceChildren();
+  Array.from(input.files).forEach(function(f){
+   if(!/\.pdf$/i.test(f.name)){return;}
+   var u=URL.createObjectURL(f);urls.push(u);
+   var item=document.createElement("p"),a=document.createElement("a");a.href=u;a.download=f.name;a.textContent="Descargar "+f.name;item.appendChild(a);out.appendChild(item);
+  });
+  if(!out.childElementCount)out.textContent="No hay PDF seleccionado.";
+ });
+});
+document.getElementById("acta").addEventListener("click",function(){
+ var lines=["Aroma de Montaña | Acuerdos de César Reyes y Juan Pablo","Exportado: "+new Date().toLocaleString("es-EC"),""];
+ document.querySelectorAll(".topic").forEach(function(t){
+  var notes=t.querySelector("textarea").value.trim();
+  var decision=t.querySelector(".row input").value.trim();
+  var time=t.querySelector(".ts").value.trim();
+  var checked=Array.from(t.querySelectorAll(".chk input:checked")).map(function(x){return x.nextElementSibling.textContent;});
+  if(notes||decision||time||checked.length){
+   lines.push(t.querySelector("h3").textContent);
+   if(notes)lines.push("Notas: "+notes);
+   if(decision)lines.push("Decisión y responsable: "+decision);
+   if(time)lines.push("Marca de tiempo: "+time);
+   checked.forEach(function(x){lines.push("Revisado: "+x);});lines.push("");
+  }
+ });
+ document.querySelectorAll("[data-k=libres],[data-k=notaB],[data-k=retorno]").forEach(function(e){if(e.value.trim()){lines.push(({"libres":"Preguntas y notas generales","notaB":"Anexo B: estructura y marca","retorno":"Anexo D: retorno"})[e.dataset.k],e.value.trim(),"");}});
+ document.querySelectorAll("#cierre tr").forEach(function(tr){var f=tr.querySelectorAll("input");if(f[0].value.trim()||f[1].value.trim())lines.push(tr.cells[0].textContent,"Responsable: "+f[0].value,"Entregable, costo y fecha: "+f[1].value,"");});
+ if(lines.length===3)lines.push("No se han registrado notas ni acuerdos.");
+ var u=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));download(u,"Aroma de Montaña - acuerdos.txt");setTimeout(function(){URL.revokeObjectURL(u);},15000);
+});
+
+function calcAssets(){
+ var el=function(id){return document.getElementById("asset-"+id);};
+ function v(id,max,min){
+  var f=el(id),n=f.valueAsNumber;
+  return f.value!==""&&Number.isFinite(n)&&n>=(min===undefined?0:min)&&(max===undefined||n<=max)?n:null;
+ }
+ var fmt=new Intl.NumberFormat("es-EC",{maximumFractionDigits:2});
+ function money(n){return "USD "+fmt.format(n);}
+ function show(id,x){el(id).textContent=x;}
+ function perUnit(k,rate,base){
+  var occ=v(k===6?"occ":"occ360",100), ins=v("ins"+k), res=v("res"+k);
+  var nights=occ===null?null:365*occ/100, gross=nights===null?null:nights*rate, before=gross===null||res===null?null:gross-res;
+  var net=before===null||ins===null?null:before-ins;
+  show("n"+k,nights===null?"Por completar":fmt.format(nights));
+  show("g"+k,gross===null?"Por completar":money(gross));
+  show("pr"+k,before===null?"Por completar":money(before));
+  show("net"+k,net===null?"Por completar":money(net));
+  show("y"+k,net===null?"Por completar":fmt.format(net/base*100)+"%");
+  return before;
+ }
+ var before6=perUnit(6,200,100000);perUnit(12,500,250000);
+ show("target",before6===null?"Objetivo ilustrativo: comparar el saldo de la estándar con USD 10.000 sobre un aporte de referencia de USD 100.000.":before6>=10000?"En la estándar, para que queden USD 10.000 sobre USD 100.000 en este ejemplo, seguro y demás cargos pendientes tendrían que sumar como máximo "+money(before6-10000)+". No es una promesa.":"Con estos supuestos, la estándar no llega a USD 10.000 ni antes del seguro y los demás cargos.");
+ var k=el("rtype").value, saving=v("res"+k), current=v("now"), ret=v("rate",100,-99), inflation=v("infl",100,-99), years=25;
+ var factor=ret===null?null:ret===0?years:Math.expm1(years*Math.log1p(ret/100))/(ret/100);
+ var future=saving===null||factor===null?null:saving*factor;
+ var rebuild=current===null||inflation===null?null:current*Math.pow(1+inflation/100,years);
+ var items={simple:saving===null?null:saving*years,future:future,rebuild:rebuild,needed:rebuild===null||factor===null?null:rebuild/factor,gap:future===null||rebuild===null?null:future-rebuild};
+ Object.keys(items).forEach(function(key){show(key,items[key]===null?"Por completar":money(items[key]));});
+ var dist=v("dist"),share=v("share",100);show("invest",dist===null||share===null?"Por definir":money(dist*share/100));
+}
+document.querySelectorAll('#proyecciones input[type="number"],#asset-rtype').forEach(function(e){
+ e.addEventListener("input",calcAssets);if(e.tagName==="SELECT")e.addEventListener("change",calcAssets);
+});
+if(document.getElementById("asset-model"))calcAssets();
+</script>
+</body>
+</html>

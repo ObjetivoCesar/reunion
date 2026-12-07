@@ -6,9 +6,8 @@
 <title>Aroma de Montaña | Mesa de trabajo con Juan Pablo</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#eef2f3;--card:#fff;--ink:#14282e;--mut:#5a6b70;--line:#d3dcde;--acc:#1f6b5a;--accbg:#dcefe9;--warn:#a8650b;--warnbg:#fbeed5;--hd:#14282e;--hdt:#f2f6f6}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1d;--card:#172529;--ink:#e6eeee;--mut:#98aaae;--line:#2a3d42;--acc:#5fc2a8;--accbg:#183a33;--warn:#f0b35a;--warnbg:#3b2d12;--hd:#0a1214;--hdt:#e6eeee}}
-:root[data-theme="dark"]{--bg:#0f1a1d;--card:#172529;--ink:#e6eeee;--mut:#98aaae;--line:#2a3d42;--acc:#5fc2a8;--accbg:#183a33;--warn:#f0b35a;--warnbg:#3b2d12;--hd:#0a1214;--hdt:#e6eeee}
+--bg:#F3F0E6;--card:#fffdf8;--ink:#17201C;--mut:#68736B;--line:#DDD9CC;--acc:#527A58;--accbg:#E7EDE4;--warn:#9A7138;--warnbg:#F3EBDD;--hd:#17201C;--hdt:#F3F0E6;--gold:#B99558}
+/* Paleta cálida y estable para que la identidad no cambie según el dispositivo. */
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -112,6 +111,40 @@ td input{min-width:120px;padding:5px 7px}
 .asset-outputs div{background:var(--accbg);padding:9px;border-radius:8px}
 .asset-outputs output{display:block;font-size:20px;font-weight:700}
 @media (max-width:720px){.eq-layout{grid-template-columns:minmax(0,1fr)}.eq-table{min-width:440px}}
+/* Jerarquía visual del Anexo D */
+.hero{background:var(--hd);border:1px solid #34443a}
+.box,.topic,.fin-topic{box-shadow:0 3px 14px rgba(23,32,28,.035)}
+.rules{border-left-color:var(--gold)}
+nav a.on{background:var(--acc)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.d-intro{margin:14px 0 18px}
+.d-intro>p{max-width:760px}
+.d-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.d-map article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.d-map .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accbg);color:var(--acc);font-weight:800;margin-bottom:8px}
+.d-map h3{font-size:17px;margin-bottom:5px}
+.d-map p{font-size:13.5px;color:var(--mut);margin:0}
+.d-equilibrium{background:var(--hd);color:var(--hdt);border-radius:14px;padding:16px;margin:14px 0 18px}
+.d-equilibrium>p{color:#d4dbd2;margin:4px 0 12px}
+.d-scenarios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.d-scenario{background:#fffdf8;color:#17201C;border-radius:11px;padding:14px}
+.d-scenario.featured{border:2px solid var(--gold)}
+.d-scenario small{display:block;color:#68736B;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.d-scenario strong{display:block;font-size:clamp(27px,4vw,36px);line-height:1.15;margin:7px 0 2px;color:#365B3D}
+.d-scenario .sub{font-size:13px;color:#68736B}
+.d-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.d-metrics div{background:#F3F0E6;border-radius:8px;padding:9px}
+.d-metrics b{display:block;font-size:17px}
+.d-metrics span{font-size:12px;color:#68736B}
+.d-callout{border-left:4px solid var(--gold);background:var(--warnbg);padding:12px 14px;border-radius:8px;margin:12px 0}
+.fin-topic{border:0;margin:12px 0 16px}
+.fin-topic>summary{width:100%;border-radius:10px;padding:9px 14px 9px 8px;background:var(--card);border:1px solid var(--line)}
+.fin-topic>summary::before{background:var(--accbg)}
+.fin-content{padding:4px 2px 2px}
+.eq-chart{background:var(--bg)}
+.asset-outputs div{background:var(--accbg)}
+@media(max-width:650px){.d-map{grid-template-columns:1fr}.d-scenarios{grid-template-columns:1fr}.d-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.d-equilibrium{background:#17201C!important;color:#F3F0E6!important;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -233,7 +266,26 @@ td input{min-width:120px;padding:5px 7px}
 <label>PDF de respaldo (opcional) <input type="file" accept=".pdf,application/pdf" multiple></label>
 <div class="pdf-links" aria-live="polite"></div></div>
 <p class="note">Escenarios para revisar juntos. Son hipótesis del negocio, no compromisos de ocupación o rentabilidad.</p>
-<details class="fin-topic" name="anexo-d"><summary>Punto de equilibrio</summary><div class="fin-content"><section class="box eq-box" aria-labelledby="eq-title">
+<div class="d-intro">
+<h3>Primero, distingue las tres preguntas</h3>
+<div class="d-map">
+<article><span class="num">1</span><h3>Operadora: ¿cuánto debe vender?</h3><p>Calcula cuántas noches-persona de retiros necesita vender para cubrir los costos fijos del ejercicio.</p></article>
+<article><span class="num">2</span><h3>Activos: ¿qué caja deja cada casa?</h3><p>Parte del canon por casa ocupada y descuenta reserva de reposición, seguro y otros cargos.</p></article>
+<article><span class="num">3</span><h3>Socio: ¿cuánto podría recibir?</h3><p>Depende del dinero que se apruebe distribuir y de los derechos económicos que se acuerden.</p></article>
+</div>
+<div class="d-equilibrium">
+<b>1 · Punto de equilibrio de la operadora</b>
+<p>¿Cuántas noches-persona de retiros se necesitan para que el resultado operativo del ejercicio sea cero?</p>
+<div class="d-scenarios">
+<div class="d-scenario"><small>Escenario A · Solo retiros</small><strong>5.000</strong><div class="sub">noches-persona necesarias</div><div class="d-metrics"><div><b>USD 1.000.000</b><span>Ventas de retiros</span></div><div><b>12,7%</b><span>Capacidad teórica usada</span></div></div></div>
+<div class="d-scenario featured"><small>Escenario B · Con otras líneas</small><strong>3.500</strong><div class="sub">noches-persona necesarias</div><div class="d-metrics"><div><b>USD 700.000</b><span>Ventas de retiros</span></div><div><b>8,9%</b><span>Capacidad teórica usada</span></div></div></div>
+</div>
+<div class="d-callout"><b>¿Por qué baja de 5.000 a 3.500?</b><br>Porque el escenario B supone que otras líneas del negocio aportan USD 60.000 de margen de contribución. Así, los retiros deben cubrir USD 140.000 de los USD 200.000 de costos fijos, en vez de cubrirlos completos.</div>
+<p class="note" style="color:#d4dbd2">Supuestos del modelo: USD 200.000 de costos fijos (incluyen USD 120.000 de nómina); cada noche-persona de retiro aporta USD 40 de margen después de costos variables. No son cifras comprobadas.</p>
+</div>
+<p class="note">Abre cada apartado para revisar el detalle. Las cifras destacadas son un resumen del modelo que sigue; no representan utilidades ni pagos garantizados a socios.</p>
+</div>
+<details class="fin-topic" name="anexo-d"><summary>1 · Punto de equilibrio de la operadora</summary><div class="fin-content"><section class="box eq-box" aria-labelledby="eq-title">
 <h3 id="eq-title">Punto de equilibrio operativo: capacidad que ocuparían los retiros</h3>
 <p><b>La pregunta:</b> ¿cuántas noches de retiro tiene que vender la operadora para no perder en este ejercicio anual?</p>
 <p class="note"><b>Partimos de USD 200.000 de costos fijos hipotéticos</b> (ya incluyen USD 120.000 de nómina). En el segundo escenario, las otras líneas dejan USD 60.000 <b>después de sus costos variables</b>. No son ventas ni se suman a los costos fijos. No son cifras comprobadas.</p>
@@ -259,8 +311,9 @@ td input{min-width:120px;padding:5px 7px}
 <li>Si las 3.500 noches-persona se atienden solo en casas estándar: 875 noches-casa de 4.380, o 20,0% de esa gama. Para validar el caso, cruzar por mes las noches de retiros y las reservas directas con capacidad habilitada por gama. El canon de las 360 sigue por definir.</li>
 </ul></details></section>
 </div></details>
-<details class="fin-topic" name="anexo-d"><summary>¿Qué deja la empresa de activos?</summary><div class="fin-content"><div class="box" id="asset-model">
+<details class="fin-topic" name="anexo-d"><summary>2 · Caja que deja la sociedad de activos por casa</summary><div class="fin-content"><div class="box" id="asset-model">
 <h3>¿Cuánto deja una casa en el año?</h3>
+<p class="d-callout"><b>Importante:</b> esto calcula la caja de la sociedad de activos por una unidad. No calcula el beneficio de la operadora ni el pago que recibe un inversionista.</p>
 <p>Calculamos solo el canon de la sociedad de activos, cualquiera sea el canal por el que se vende la noche. <b>USD 200 estándar (6 plazas) y USD 500 residencia 360 (12 plazas)</b>, fijos en este ejercicio. Son supuestos para revisar, no tarifas pactadas.</p>
 <div class="asset-form">
 <label>Ocupación estándar (%)<input id="asset-occ" data-k="calc-occ6" type="number" min="0" max="100" step="any" value="20"></label>
@@ -303,7 +356,7 @@ td input{min-width:120px;padding:5px 7px}
 </details>
 </div>
 </div></details>
-<details class="fin-topic" name="anexo-d"><summary>Capacidad y canon por tipo de casa</summary><div class="fin-content"><h3>Capacidad a régimen completo</h3>
+<details class="fin-topic" name="anexo-d"><summary>3 · Capacidad, canon y reparto al inversionista</summary><div class="fin-content"><p class="d-callout"><b>Capacidad no significa ocupación.</b> Esta tabla muestra el techo teórico de las 18 casas a régimen completo, antes de cierres, mantenimiento y restricciones operativas. Los huéspedes por casa son supuestos.</p><h3>Capacidad a régimen completo</h3>
 <div class="sc"><table><tr><th>Tipo</th><th class="n">Casas</th><th class="n">Plazas por casa</th><th class="n">Huéspedes por casa ocupada</th><th class="n">Noches-casa/año</th><th class="n">Noches-persona/año</th></tr>
 <tr><td>Estándar</td><td class="n">12</td><td class="n">6</td><td class="n">4</td><td class="n">4.380</td><td class="n">17.520</td></tr>
 <tr><td>Residencias 360</td><td class="n">6</td><td class="n">12</td><td class="n">10</td><td class="n">2.190</td><td class="n">21.900</td></tr>
@@ -316,13 +369,14 @@ td input{min-width:120px;padding:5px 7px}
 <li><b>Canon ilustrativo de la 360: USD 500 por casa-noche ocupada</b>, por su ubicación y categoría. No es la tarifa al huésped ni un canon contractual.</li>
 <li>Validemos con el contador y Juan Pablo los efectos entre ambas empresas.</li></ul></div>
 <div class="box" style="margin-top:12px"><h3>¿Cuánto le tocaría a cada inversionista?</h3>
+<p class="d-callout">Este cálculo va al final: primero debe existir un monto aprobado para distribuir. El canon bruto de las casas no es ese monto.</p>
 <p>El canon por casa no es el reparto por socio. Si los derechos son proporcionales, la cuenta sería <b>monto aprobado para distribuir × porcentaje económico del socio</b>. Si Juan Pablo propone un derecho ligado a una unidad u otra regla, cambia la cuenta. No tenemos definido cuál aplica.</p>
 <div class="asset-form">
 <label>Monto anual que la sociedad apruebe repartir (USD)<input id="asset-dist" type="number" min="0" step="any" placeholder="Supuesto por ingresar"></label>
 <label>Participación económica de un socio (%)<input id="asset-share" type="number" min="0" max="100" step="any" placeholder="Supuesto por ingresar"></label></div>
 <div class="asset-outputs"><div>Pago anual ilustrativo con reparto proporcional<output id="asset-invest" aria-live="polite">Por definir</output></div></div></div>
 </div></details>
-<details class="fin-topic" name="anexo-d"><summary>Primer reparto y otras fuentes de ingresos</summary><div class="fin-content"><div class="box"><ul>
+<details class="fin-topic" name="anexo-d"><summary>4 · Primer reparto y otras fuentes de ingresos</summary><div class="fin-content"><div class="box"><ul>
 <li><b>Primer reparto:</b> hipótesis por validar después de cubrir costos, reservas, obligaciones e impuestos. No hay fecha ni importe acordados.</li>
 <li><b>Alojamiento:</b> reservas directas, Booking, Despegar y operadores son canales, no ventas adicionales por la misma noche.</li>
 <li><b>Operadora:</b> retiros y experiencias, entradas y cafetería cuando esté habilitada. No contar aparte algo ya incluido en un paquete.</li>

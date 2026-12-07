@@ -145,6 +145,73 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .asset-outputs div{background:var(--accbg)}
 @media(max-width:650px){.d-map{grid-template-columns:1fr}.d-scenarios{grid-template-columns:1fr}.d-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.d-equilibrium{background:#17201C!important;color:#F3F0E6!important;print-color-adjust:exact}}
+
+/* Pestañas internas: resumen, funciones de las empresas y plan de ejecución. */
+.switcher{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 0;padding:6px;background:#E8E5DA;border:1px solid var(--line);border-radius:12px}
+.switch-button{appearance:none;display:inline-block;vertical-align:middle;min-height:42px;line-height:1.25;flex:1 1 150px;text-align:center;border:1px solid transparent;background:transparent;color:var(--ink);font-size:14px;font-weight:700;padding:9px 12px;border-radius:8px}
+.switch-button.active{background:var(--hd);color:var(--hdt);border-color:var(--gold);box-shadow:0 2px 7px rgba(23,32,28,.12)}
+.switch-button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.switch-panels{margin:9px 0 18px}
+.switch-panel{display:none;margin:0;animation:panel-in .16s ease-out}
+.switch-panel.active{display:block}
+.switch-panel[hidden]{display:none!important}
+.overview-switch{margin-top:18px}
+.overview-panels .switch-panel{min-height:142px}
+.overview-panels .switch-panel h3{margin-bottom:8px}
+.overview-panels .switch-panel p:last-child{margin-bottom:0}
+.field-label{display:block;margin-top:14px;font-weight:650}
+.field-label textarea{display:block;font-weight:400}
+.topic-core{border:2px solid var(--gold);background:#FFFCF4;box-shadow:0 5px 20px rgba(185,149,88,.16)}
+.topic-core>summary{background:#F5EBD7}
+.topic-core>summary h3{color:#293D2D}
+.chip.corechip{background:#B99558;color:#17201C;font-weight:800}
+.decision-panel{margin:20px 0;padding:16px;border:2px solid var(--gold);border-radius:15px;background:#F8F3E8}
+.decision-heading .eyebrow,.priority-banner .eyebrow{display:block;color:#806338;font-size:11px;letter-spacing:.12em;font-weight:800;text-transform:uppercase}
+.decision-heading h3{font-size:22px;margin:4px 0 7px}
+.decision-heading p{margin:0 0 12px;max-width:850px}
+.value-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.value-card{padding:14px;border-radius:11px;background:var(--hd);color:var(--hdt);min-width:0}
+.value-card span{display:block;color:#D9DCCF;font-size:12px;font-weight:700}
+.value-card strong{display:block;font-size:clamp(25px,4vw,34px);line-height:1.2;margin:5px 0}
+.value-card small{display:block;color:#D6DDD3;font-size:13px;line-height:1.45}
+.value-card-gold{background:#E9D9B9;color:#17201C;border:1px solid var(--gold)}
+.value-card-gold span,.value-card-gold small{color:#55462E}
+.decision-box{background:#fffdf8}
+.decision-box h4{font-size:18px;margin:0 0 8px}
+.decision-box ol{padding-left:22px;margin:8px 0}
+.decision-box li{padding:4px 0}
+.decision-asks{display:grid;gap:10px;margin-top:12px}
+.decision-asks label{display:block;font-weight:700}
+.decision-asks textarea,.decision-asks input{display:block;font-weight:400}
+.priority-banner{padding:16px 18px;border-radius:13px;background:var(--hd);color:var(--hdt);border-left:5px solid var(--gold);margin:13px 0 16px}
+.priority-banner .eyebrow{color:#D7B97E}
+.priority-banner strong{display:block;font:700 21px/1.25 Georgia,serif;margin:4px 0 6px}
+.priority-banner p{color:#E2E6DE;margin:0;max-width:850px}
+.timeline{display:grid;gap:10px;margin:14px 0}
+.time-step{display:grid;grid-template-columns:105px minmax(0,1fr);gap:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.time-mark{font-size:12px;line-height:1.3;letter-spacing:.05em;font-weight:900;color:#fff;background:var(--acc);border-radius:8px;padding:9px 10px;text-align:center;align-self:start}
+.time-step h4{font-size:18px;margin:0 0 6px}
+.time-step ul{margin:0;padding-left:19px}
+.time-step li{margin:3px 0}
+.gate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.gate{padding:11px;border-radius:9px;border:1px solid var(--line);background:#E9EDE5}
+.gate b,.gate span{display:block}
+.gate b{font-size:13px;color:#35553A;margin-bottom:4px}
+.gate span{font-size:13px;line-height:1.4}
+@keyframes panel-in{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.value-pair,.gate-grid{grid-template-columns:1fr}.time-step{grid-template-columns:1fr;gap:8px}.time-mark{text-align:left;width:max-content}.switch-button{flex-basis:100%}.overview-panels .switch-panel{min-height:0}}
+@media(prefers-reduced-motion:reduce){.switch-panel{animation:none}}
+
+
+.implementation-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}
+.implementation-steps article{padding:12px;background:#F5F2E9;border:1px solid var(--line);border-radius:10px;min-width:0}
+.implementation-steps article>span{font-size:11px;letter-spacing:.08em;font-weight:900;color:#806338}
+.implementation-steps h4{font-size:16px;margin:4px 0 6px}
+.implementation-steps ul{font-size:13px;padding-left:17px;margin:0 0 10px}
+.implementation-steps li{margin:3px 0}
+.implementation-steps .asset-form{grid-template-columns:1fr}
+@media(max-width:820px){.implementation-steps{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -163,17 +230,28 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <section class="tab" id="guia">
 <div class="hero"><small>Documento privado de trabajo · César Reyes y Juan Pablo</small>
 <h1>Cómo poner en marcha Aroma de Montaña y sumar al primer socio</h1>
-<p>Juan Pablo, quiero trabajar contigo en una ruta que podamos ejecutar. Propongo que hoy veamos cómo asegurar el terreno, bajo qué condiciones podemos incorporar socios y cómo explicarles cuándo podrían empezar a recibir ingresos.</p></div>
-<div class="grid">
-<div class="box"><h3>Qué queremos acordar hoy</h3><ul>
+<p>Juan Pablo, quiero trabajar una ruta que podamos ejecutar, propongo que hoy veamos cómo asegurar el terreno, bajo qué condiciones podemos incorporar socios y cómo explicarles cuándo podrían empezar a recibir ingresos.</p></div>
+<div class="switcher overview-switch" role="tablist" aria-label="Resumen de la reunión">
+<button type="button" class="switch-button active" role="tab" aria-selected="true" data-switch="overview-goals">Qué queremos acordar</button>
+<button type="button" class="switch-button" role="tab" aria-selected="false" data-switch="overview-limits">Límites de trabajo</button>
+<button type="button" class="switch-button" role="tab" aria-selected="false" data-switch="overview-docs">Documentos de respaldo</button>
+</div>
+<div class="switch-panels overview-panels">
+<div class="switch-panel active box" id="overview-goals" role="tabpanel">
+<h3>Qué queremos acordar hoy</h3><ul>
 <li>La ruta que vale la pena validar y los documentos que faltan.</li>
 <li>Qué podemos presentar en privado mientras formalizamos el terreno.</li>
-<li>El alcance, los honorarios y la fecha del primer encargo.</li></ul></div>
-<div class="box rules"><h3>Con qué límites trabajamos</h3><ul>
+<li>El alcance, los honorarios y la fecha del primer encargo.</li></ul>
+</div>
+<div class="switch-panel box rules" id="overview-limits" role="tabpanel" hidden>
+<h3>Con qué límites trabajamos</h3><ul>
 <li>No cobramos ni ofrecemos derechos que aún no podemos respaldar.</li>
 <li>La inversión local no incluye la marca ni la franquicia.</li>
-<li>Los escenarios no son promesas de rendimiento ni una oferta.</li></ul></div>
-<div class="box"><h3>Documentos de respaldo</h3><p>Los anexos A–D están en las pestañas. Si necesitamos revisar un respaldo, podemos seleccionar un PDF de mi computador y descargar una copia durante la reunión.</p><p class="note">Los PDF no están incluidos ni se suben a Internet.</p></div>
+<li>Los escenarios no son promesas de rendimiento ni una oferta.</li></ul>
+</div>
+<div class="switch-panel box" id="overview-docs" role="tabpanel" hidden>
+<h3>Documentos de respaldo</h3><p>Los anexos A–D están en las pestañas. Si necesitamos revisar un respaldo, podemos seleccionar un PDF de mi computador y descargar una copia durante la reunión.</p><p class="note">Los PDF no están incluidos ni se suben a Internet.</p>
+</div>
 </div>
 <h2 class="sec">Decisiones de la reunión</h2>
 <div id="p1"></div>
@@ -211,30 +289,143 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <!-- B -->
 <section class="tab an" id="marca">
 <a class="back" href="#guia">← Volver a la mesa</a>
-<div class="an-head"><h2>Anexo B · Tres funciones sin mezclar</h2><details class="idea-panel"><summary>Ideas sueltas</summary><div class="box"><div class="idea-list"><details><summary>Marca fuera de la inversión local</summary><p>Verificar al titular inscrito. Licenciar el uso a la operadora sin confundirlo con una cesión o con derechos sobre futuras sedes.</p></details><details><summary>Objetivo factura servicios</summary><p>Separar ERP, web, gestión comercial y marketing del derecho de uso de marca. Definir prestaciones, cobro, acceso y salida.</p></details><details><summary>Dominio y reservas</summary><p>Mantener un dominio controlado por el titular. Definir quién maneja y puede exportar datos y reservas de cada sede.</p></details></div><label>Otras ideas<textarea data-k="ideas-marca" placeholder="Anotar algo para recordar…"></textarea></label><p class="note">Estas notas se guardan solo en este navegador, si lo permite, y no se incluyen en la descarga de acuerdos.</p></div></details></div>
-<div class="box pdfs" style="margin:12px 0">
-<label>PDF de respaldo (opcional) <input type="file" accept=".pdf,application/pdf" multiple></label>
-<div class="pdf-links" aria-live="polite"></div></div>
-<div class="sc"><table><tr><th>Función</th><th>Propuesta de César</th><th>Pregunta a resolver</th></tr>
-<tr><td><b>Sociedad de activos Loja</b></td><td>Titular de bienes físicos y construcciones, incluida la infraestructura de la cafetería. Cobra canon por casa ocupada. No la marca.</td><td>¿Adquiere el predio, recibe aporte o asegura otro derecho de uso? ¿Qué derecho efectivo compra el socio?</td></tr>
-<tr><td><b>Operadora turística Loja</b></td><td>Contrata personal, opera y mantiene la hacienda. Factura entradas, alojamiento, paquetes y cafetería en su fase, con cuentas separadas. Los socios locales podrían participar también aquí, con porcentajes por definir.</td><td>¿Quién factura, asume operación y paga el arriendo? ¿Socio en acciones de la operadora o reparto contractual? ¿Qué se descuenta antes de repartir?</td></tr>
-<tr><td><b>César / titular de la marca</b></td><td>Marca y franquicia bajo su control, fuera de los socios de Loja.</td><td>Verificar titular inscrito. ¿Licenciar a la operadora o usar una entidad de marca controlada por César? No ceder a una sociedad con socios por defecto.</td></tr></table></div>
-<div class="box"><ul>
-<li><b>Cesión</b> cambia el titular; <b>licencia</b> autoriza el uso. Revisemos el título marcario. SENADI: <a href="https://www.derechosintelectuales.gob.ec/licencias-de-uso/" target="_blank" rel="noopener">licencias de uso</a> y <a href="https://www.derechosintelectuales.gob.ec/transferencias/" target="_blank" rel="noopener">transferencias</a>.</li>
-<li><b>Objetivo como proveedor, no como socio por defecto:</b> la operadora contrata web, ERP, posicionamiento, campañas y gestión comercial por WhatsApp. Los pagos de clientes llegan a la operadora local; Objetivo factura sus servicios, también al piloto. Los socios de Paltas no adquieren derechos sobre la marca, la plataforma ni futuras sedes por invertir en el piloto.</li>
-<li><b>Web replicable:</b> un dominio de marca conservado por el titular, con rutas por sede (<code>/loja</code>, <code>/cuenca</code>); no implica que ya se compró. Definir quién controla dominio, contenidos, código y licencias, y qué pasa con datos y reservas si termina el acuerdo. El desarrollo del ERP y la venta de franquicias no forman parte de este encargo inicial.</li></ul></div>
-<textarea data-k="notaB" placeholder="Estructura elegida / marca y dominio / separación de datos y salida…"></textarea>
+<div class="an-head"><h2>Anexo B · Estructura de las tres funciones</h2><details class="idea-panel"><summary>Ideas sueltas</summary><div class="box"><div class="idea-list">
+<details><summary>Marca fuera de la inversión local</summary><p>Verificar al titular inscrito. Licenciar el uso a la operadora sin confundirlo con una cesión o con derechos sobre futuras sedes.</p></details>
+<details><summary>Objetivo factura servicios</summary><p>Separar ERP, web, gestión comercial y marketing del derecho de uso de marca. Definir prestaciones, cobro, acceso y salida.</p></details>
+<details><summary>Dominio y reservas</summary><p>Mantener un dominio controlado por el titular. Definir quién maneja y puede exportar datos y reservas de cada sede.</p></details>
+</div><label>Otras ideas<textarea data-k="ideas-marca" data-acta="Anexo B · Ideas adicionales" placeholder="Anotar ideas para recordar…"></textarea></label><p class="note">Estas notas se guardan en este navegador y se pueden incluir en la descarga de acuerdos.</p></div></details></div>
+<div class="box pdfs" style="margin:12px 0"><label>PDF de respaldo (opcional) <input type="file" accept=".pdf,application/pdf" multiple></label><div class="pdf-links" aria-live="polite"></div></div>
+<p class="note">La hipótesis a validar es separar propiedad de activos, operación turística y titularidad de marca. No doy por decidida la forma jurídica: necesito que Juan Pablo recomiende la estructura, los contratos entre entidades, los costos y el plazo para implementarla.</p>
+<div class="switcher" role="tablist" aria-label="Tres funciones empresariales">
+<button type="button" class="switch-button active" role="tab" aria-selected="true" data-switch="b-assets">Sociedad de activos Loja</button>
+<button type="button" class="switch-button" role="tab" aria-selected="false" data-switch="b-operator">Operadora turística Loja</button>
+<button type="button" class="switch-button" role="tab" aria-selected="false" data-switch="b-brand">César / titular de la marca</button>
+</div>
+<div class="switch-panels">
+<div class="switch-panel active box" id="b-assets" role="tabpanel">
+<h3>Sociedad de activos Loja</h3>
+<ul>
+<li><b>Función:</b> mantener la propiedad o los derechos jurídicos sobre el terreno, las construcciones y los bienes físicos del proyecto, incluida la infraestructura de la cafetería.</li>
+<li><b>Ingreso:</b> cobrar a la operadora un canon por cada casa efectivamente ocupada, conforme a un contrato verificable. El canon no es una renta garantizada.</li>
+<li><b>Punto de partida patrimonial:</b> César indica un valor aproximado de <b>USD 211.000</b> entre propiedad y parte de constitución/aportes. Hay que desglosar qué integra esa cifra, a nombre de quién está, qué documento acredita cada componente y qué valoración puede sostenerse.</li>
+<li><b>Decisión de Juan Pablo:</b> ¿la tierra y los activos entran como aporte en especie, se adquieren por la sociedad, quedan bajo un derecho de uso/arrendamiento o se utiliza otra estructura? ¿Qué vehículo protege mejor el activo sin bloquear el proyecto?</li>
+<li><b>Reglas:</b> definir quién puede vender, hipotecar, arrendar o gravar activos; qué decisiones requieren autorización y cómo se relacionan los contratos con la operadora.</li>
+</ul>
+<label class="field-label">Qué propone Juan Pablo para la sociedad de activos<textarea data-k="b-assets-notes" data-acta="Anexo B · Sociedad de activos Loja" placeholder="Forma jurídica, titularidad, tratamiento de los USD 211.000, garantías y contratos…"></textarea></label>
+</div>
+<div class="switch-panel box" id="b-operator" role="tabpanel" hidden>
+<h3>Operadora turística Loja</h3>
+<ul>
+<li><b>Función:</b> gestionar la hacienda, atender visitantes, organizar actividades, administrar reservas y asumir la operación diaria.</li>
+<li><b>Primera apertura:</b> iniciar únicamente con <b>senderismo y visita a senderos</b>. No condicionar la apertura inicial a que las casas, cafetería, camping o todas las instalaciones estén terminadas.</li>
+<li><b>Ingresos de la primera etapa:</b> pases y actividades habilitadas; las referencias de USD 10 / 30 / 100 deben confirmarse antes de publicarlas como tarifas.</li>
+<li><b>Etapas posteriores:</b> alojamiento, retiros, experiencias y cafetería, cuando cada servicio esté construido, habilitado y tenga su presupuesto.</li>
+<li><b>Relación con activos:</b> la operadora factura a sus clientes y paga el canon acordado por las casas ocupadas. Debemos evitar duplicar el mismo ingreso o costo entre las dos empresas.</li>
+<li><b>Socios:</b> decidir si el inversionista participa en la sociedad de activos, en la operadora o en ambas; no asumir que una participación en una empresa concede derechos sobre la otra.</li>
+</ul>
+<label class="field-label">Qué propone Juan Pablo para la operadora<textarea data-k="b-operator-notes" data-acta="Anexo B · Operadora turística Loja" placeholder="Quién factura, quién contrata, participación de socios, contratos entre compañías y gastos…"></textarea></label>
+</div>
+<div class="switch-panel box" id="b-brand" role="tabpanel" hidden>
+<h3>César / titular de la marca</h3>
+<ul>
+<li><b>Marca y franquicia:</b> mantenerlas bajo el control de César y fuera de la participación económica local, sujeto a verificar el titular inscrito y el alcance de los derechos.</li>
+<li><b>Uso en Loja:</b> la operadora recibe una licencia de uso con territorio, plazo, condiciones de calidad, contraprestación y causas de terminación. Licenciar no es transferir la titularidad.</li>
+<li><b>Objetivo:</b> actuar como proveedor independiente de web, ERP, posicionamiento, campañas y automatización comercial. Estos servicios se contratan y facturan por separado; no son participación en la marca ni en los activos.</li>
+<li><b>Dominio y datos:</b> definir quién controla el dominio, contenidos, código, plataformas, reservas y datos de clientes; prever acceso, exportación y continuidad si termina un contrato.</li>
+<li><b>Formalización:</b> revisar título marcario y registrar/licenciar lo que corresponda. SENADI: <a href="https://www.derechosintelectuales.gob.ec/licencias-de-uso/" target="_blank" rel="noopener">licencias de uso</a> y <a href="https://www.derechosintelectuales.gob.ec/transferencias/" target="_blank" rel="noopener">transferencias</a>.</li>
+</ul>
+<label class="field-label">Qué propone Juan Pablo para marca y licencia<textarea data-k="b-brand-notes" data-acta="Anexo B · Marca y licencia" placeholder="Titular, tipo de licencia, costo, plazo, registro, dominio y salida…"></textarea></label>
+</div>
+</div>
+<div class="decision-panel">
+<div class="decision-heading"><span class="eyebrow">Decisión central de la reunión</span><h3>Cómo reconocer el valor existente y cómo incorporar a los siguientes socios</h3>
+<p>Esta es la pregunta societaria que necesito resolver antes de aceptar al primer inversionista: cómo se transforma el patrimonio actual en una estructura de participaciones que admita nuevas rondas sin renegociar todo desde cero.</p></div>
+<div class="value-pair">
+<div class="value-card"><span>Referencia patrimonial indicada por César</span><strong>USD 211.000</strong><small>Propiedad y parte de constitución/aportes. Falta inventario, titularidad, desglose y valoración sustentada.</small></div>
+<div class="value-card value-card-gold"><span>Meta comercial si se colocan todas las unidades</span><strong>USD 2.700.000</strong><small>12 × USD 100.000 + 6 × USD 250.000. Ingreso bruto potencial, no avalúo ni valor actual de la empresa, capital suscrito o dinero comprometido.</small></div>
+</div>
+<div class="box decision-box">
+<h4>Lo que Juan Pablo debe recomendar</h4>
+<ol>
+<li><b>Reconocer los USD 211.000:</b> determinar qué es propiedad, qué son aportes, quién es titular y qué valor puede incorporarse legalmente. ¿Aporte en especie, compra, aumento de capital u otro mecanismo?</li>
+<li><b>Definir cómo entra el primer socio:</b> compra de acciones existentes, emisión de nuevas acciones/aumento de capital o un derecho contractual. Aclarar a qué entidad llega el dinero y qué recibe el inversionista.</li>
+<li><b>Dejar escrita la regla para las siguientes rondas:</b> método de valoración, precio por acción, porcentaje antes y después de cada ronda, derecho de preferencia y qué ocurre si un socio no aporta en una nueva emisión.</li>
+<li><b>Evitar bloqueos:</b> establecer desde el inicio mayorías, decisiones reservadas, materias que sí requieren unanimidad, administración y representación; reglas de adhesión, transferencia, salida y solución de desacuerdos.</li>
+<li><b>Proteger lo acordado:</b> revisar estatutos y, si procede, acuerdo de accionistas. Las reglas deben ser válidas y firmarse antes de recibir el primer aporte; no se puede confiar en obligar después a un socio a aceptar cambios que no pactó ni desconocer derechos legales.</li>
+</ol>
+<p class="note"><b>Idea para explicar la dilución:</b> si entran nuevas acciones, el porcentaje de un socio anterior puede bajar. Eso no significa automáticamente que pierda valor: dependerá del precio al que entró el nuevo capital y del valor que ese capital y los activos añadan al proyecto. Hay que acordar la fórmula antes de la primera entrada.</p>
+</div>
+<div class="decision-asks">
+<label>Forma jurídica / estructura recomendada<textarea data-k="capital-structure" data-acta="Decisión · Estructura jurídica y patrimonial" placeholder="Recomendación concreta de Juan Pablo y razones…"></textarea></label>
+<label>Regla de futuras emisiones y protección contra bloqueos<textarea data-k="capital-rounds" data-acta="Decisión · Futuras rondas y dilución" placeholder="Valoración, emisión, preferencias, mayorías, decisiones reservadas y salida…"></textarea></label>
+<div class="asset-form">
+<label>Plazo estimado de diseño e implementación<input type="text" data-k="capital-deadline" data-acta="Anexo B · Plazo de estructura" placeholder="Días / semanas"></label>
+<label>Costo profesional y gastos de terceros (USD)<input type="text" data-k="capital-cost" data-acta="Anexo B · Costo de estructura" placeholder="Honorarios + trámites + registros"></label>
+</div>
+</div>
+</div>
+<div class="box implementation-box" style="margin-top:12px">
+<h3>Plazo y costo de implementación de las tres empresas</h3>
+<p>Necesito salir de la reunión con una ruta por entregables. Los plazos deben considerar la compra o formalización del terreno y la licencia de marca. Juan Pablo debe indicar qué trámites pueden avanzar en paralelo y qué impide recibir al primer socio.</p>
+<div class="implementation-steps">
+<article><span>FASE 1</span><h4>Diagnóstico y diseño jurídico</h4><ul><li>Revisar títulos, sociedad actual y obligaciones.</li><li>Desglosar y sustentar los USD 211.000.</li><li>Recomendar vehículos, estructura de capital y reglas de futuras rondas.</li></ul><div class="asset-form"><label>Plazo<input type="text" data-k="structure-phase1-days" data-acta="Anexo B · Fase 1 plazo" placeholder="Días / semanas"></label><label>Honorarios (USD)<input type="text" data-k="structure-phase1-cost" data-acta="Anexo B · Fase 1 costo" placeholder="Por cotizar"></label></div></article>
+<article><span>FASE 2</span><h4>Constitución, ajustes y contratos</h4><ul><li>Constituir o ajustar las sociedades necesarias.</li><li>Preparar estatutos, acuerdo de accionistas y contratos entre entidades.</li><li>Formalizar licencia de marca, arriendo/canon y servicios de Objetivo.</li></ul><div class="asset-form"><label>Plazo<input type="text" data-k="structure-phase2-days" data-acta="Anexo B · Fase 2 plazo" placeholder="Días / semanas"></label><label>Honorarios y trámites (USD)<input type="text" data-k="structure-phase2-cost" data-acta="Anexo B · Fase 2 costo" placeholder="Por cotizar"></label></div></article>
+<article><span>FASE 3</span><h4>Habilitar la entrada del primer socio</h4><ul><li>Dejar definido el mecanismo de suscripción o transferencia.</li><li>Preparar documentos de inversión, condiciones de desembolso y tabla de participaciones.</li><li>Establecer responsable, controles y registro de cada aporte.</li></ul><div class="asset-form"><label>Plazo<input type="text" data-k="structure-phase3-days" data-acta="Anexo B · Fase 3 plazo" placeholder="Días / semanas"></label><label>Honorarios y trámites (USD)<input type="text" data-k="structure-phase3-cost" data-acta="Anexo B · Fase 3 costo" placeholder="Por cotizar"></label></div></article>
+</div>
+<div class="asset-form" style="margin-top:12px"><label>Plazo total propuesto<input type="text" data-k="structure-total-days" data-acta="Anexo B · Plazo total" placeholder="Desde el encargo hasta estar listo"></label><label>Costo total estimado (USD)<input type="text" data-k="structure-total" data-acta="Anexo B · Costo total" placeholder="Honorarios + gastos de terceros"></label></div>
+<label class="field-label">Pendientes y condiciones para arrancar<textarea data-k="notaB" data-acta="Anexo B · Acuerdos de estructura" placeholder="Estructura elegida, titulares, contratos, próximos pasos y responsables…"></textarea></label>
+</div>
 </section>
 
 <!-- C -->
 <section class="tab an" id="cifras">
 <a class="back" href="#guia">← Volver a la mesa</a>
-<div class="an-head"><h2>Anexo C · Cifras, caja y fases</h2><details class="idea-panel"><summary>Ideas sueltas</summary><div class="box"><div class="idea-list"><details><summary>No duplicar el objetivo cero</summary><p>Los USD 45.000 son una hipótesis. Confirmar qué derecho o activo comprarían y qué partidas irían aparte.</p></details><details><summary>Caja libre por hito</summary><p>No equiparar aportes firmados con dinero disponible ni usar pagos contra entrega como si ya estuvieran cobrados.</p></details><details><summary>Apertura por fases</summary><p>El sendero es un primer hito; no supone que toda la hacienda esté abierta ni que las casas o la cafetería estén habilitadas.</p></details></div><label>Otras ideas<textarea data-k="ideas-cifras" placeholder="Anotar algo para recordar…"></textarea></label><p class="note">Estas notas se guardan solo en este navegador, si lo permite, y no se incluyen en la descarga de acuerdos.</p></div></details></div>
-<div class="box pdfs" style="margin:12px 0">
-<label>PDF de respaldo (opcional) <input type="file" accept=".pdf,application/pdf" multiple></label>
-<div class="pdf-links" aria-live="polite"></div></div>
-<div class="box"><b>Meta comercial:</b> 12 × USD 100.000 + 6 × USD 250.000 = <b>USD 2.700.000 brutos</b> si se colocan todas. No es avalúo, valor de la S.A.S., capital suscrito ni porcentaje por unidad, ni plata comprometida.</div>
-<h3 style="margin-top:16px">Cuadro de caja</h3>
+<div class="an-head"><h2>Anexo C · Cifras, caja y plan de apertura</h2><details class="idea-panel"><summary>Ideas sueltas</summary><div class="box"><div class="idea-list">
+<details><summary>No duplicar el objetivo cero</summary><p>Los USD 45.000 son una hipótesis. Confirmar qué derecho o activo comprarían y qué partidas irían aparte.</p></details>
+<details><summary>Caja libre por hito</summary><p>No equiparar aportes firmados con dinero disponible ni usar pagos contra entrega como si ya estuvieran cobrados.</p></details>
+<details><summary>Apertura por fases</summary><p>El sendero es el primer hito; no supone que toda la hacienda esté abierta ni que las casas o la cafetería estén habilitadas.</p></details>
+</div><label>Otras ideas<textarea data-k="ideas-cifras" data-acta="Anexo C · Ideas adicionales" placeholder="Anotar ideas para recordar…"></textarea></label><p class="note">Estas notas se guardan en este navegador y se pueden incluir en la descarga de acuerdos.</p></div></details></div>
+<div class="box pdfs" style="margin:12px 0"><label>PDF de respaldo (opcional) <input type="file" accept=".pdf,application/pdf" multiple></label><div class="pdf-links" aria-live="polite"></div></div>
+<div class="priority-banner"><span class="eyebrow">Prioridad operativa</span><strong>Abrir primero con senderismo. No esperar a que estén listas las casas.</strong><p>Objetivo de trabajo: tener la experiencia de senderos habilitada y conseguir los primeros inversionistas dentro de un horizonte de hasta 90 días. Para lograrlo, el terreno y la estructura jurídica de activos, operación y marca deben resolverse al inicio.</p></div>
+<div class="switcher" role="tablist" aria-label="Cifras y ejecución del proyecto">
+<button type="button" class="switch-button active" role="tab" aria-selected="true" data-switch="c-route">Ruta de apertura · 90 días</button>
+<button type="button" class="switch-button" role="tab" aria-selected="false" data-switch="c-budget">Caja y aportes</button>
+<button type="button" class="switch-button" role="tab" aria-selected="false" data-switch="c-capital">Meta comercial y capital</button>
+</div>
+<div class="switch-panels">
+<div class="switch-panel active" id="c-route" role="tabpanel">
+<h3>Ruta crítica para abrir senderismo</h3>
+<p class="note">Propuesta de trabajo para validar con Juan Pablo. Los 90 días se cuentan desde el arranque efectivo y dependen de documentos, permisos, fondos y habilitación; no son una promesa de apertura.</p>
+<div class="timeline">
+<article class="time-step"><div class="time-mark">DÍAS 0–30</div><div><h4>Resolver el terreno, la estructura y la marca</h4><ul>
+<li>Definir y cerrar la compra o el derecho jurídicamente suficiente sobre el terreno; verificar titularidad, gravámenes, firmantes y condiciones de cierre.</li>
+<li>Decidir cómo se reconoce y documenta la referencia patrimonial de USD 211.000.</li>
+<li>Definir vehículos, socios, estatutos/acuerdos, contratos entre activos y operadora, y licencia de marca.</li>
+<li>Preparar documentos y reglas de entrada para el primer inversionista, sin recibir fondos antes de cumplir las condiciones pactadas.</li>
+</ul><b>Puerta de avance:</b> no anunciar una venta de participaciones respaldada en activos que aún no estén asegurados.</div></article>
+<article class="time-step"><div class="time-mark">DÍAS 31–60</div><div><h4>Preparar la experiencia de senderismo</h4><ul>
+<li>Habilitar recorrido, accesos, señalización, puntos de descanso, agua/baños y protocolos de seguridad de la primera experiencia.</li>
+<li>Definir capacidad diaria, horarios, personal mínimo, atención, reservas, cobros y contingencias.</li>
+<li>Validar permisos, seguros, responsabilidades y condiciones de operación con las autoridades y profesionales correspondientes.</li>
+<li>Presentar a los primeros interesados la estructura, documentos, destino del aporte y calendario de hitos.</li>
+</ul><b>Puerta de avance:</b> abrir solo lo que esté terminado, seguro, autorizado y financiado.</div></article>
+<article class="time-step"><div class="time-mark">DÍAS 61–90</div><div><h4>Operar un piloto y abrir al público</h4><ul>
+<li>Hacer visitas piloto, medir tiempos, capacidad, costos, seguridad y respuesta de los visitantes.</li>
+<li>Ajustar el recorrido y la operación antes de ampliar la convocatoria.</li>
+<li>Abrir senderismo como primera fase, con precios y condiciones confirmados.</li>
+<li>Formalizar la entrada de los primeros inversionistas de acuerdo con la estructura y los hitos documentados.</li>
+</ul><b>Resultado buscado:</b> senderismo en operación y primeros inversionistas incorporados, sin prometer que las demás unidades estarán listas.</div></article>
+</div>
+<div class="gate-grid">
+<div class="gate"><b>Condición crítica 1</b><span>Compra o derecho sobre el terreno cerrado y documentado.</span></div>
+<div class="gate"><b>Condición crítica 2</b><span>Separación de activos, operadora y marca acordada e implementada en lo indispensable.</span></div>
+<div class="gate"><b>Condición crítica 3</b><span>Senderos, seguridad, permisos, seguros y operación mínima listos.</span></div>
+</div>
+<div class="box rules"><b>Lo que NO forma parte de esta primera apertura:</b> prometer alojamiento o retiros antes de habilitar las casas; abrir cafetería sin estar lista; incluir camping o caballos en el escenario inicial. Esas líneas se incorporan por fases y con presupuestos propios.</div>
+<label class="field-label">Acuerdos de la ruta de 90 días<textarea data-k="c-route-notes" data-acta="Anexo C · Ruta de apertura de 90 días" placeholder="Fecha de inicio, responsables, hitos, permisos, dependencias y qué podría retrasar la apertura…"></textarea></label>
+</div>
+<div class="switch-panel" id="c-budget" role="tabpanel" hidden>
+<h3>Cuadro de caja estimado</h3>
 <div class="sc"><table><tr><th>Rubro</th><th class="n">USD</th><th>Estado</th></tr>
 <tr><td>Objetivo cero: derechos / compra de sociedad</td><td class="n">45.000</td><td>Hipótesis. Confirmar qué incluye (Martha, titularidad, activos, papeles).</td></tr>
 <tr><td>Adecuaciones y puesta en marcha</td><td class="n">80.000</td><td>Estimación global: senderos, parqueadero, entrada, baños, descansos y cafetería.</td></tr>
@@ -245,17 +436,28 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <tr><td>Intereses, mora, deudas urgentes</td><td class="n">—</td><td>Por confirmar.</td></tr>
 <tr><td>Abogado, trámites, impuestos, contingencia</td><td class="n">—</td><td>Por confirmar. <b>Aquí entra la cotización de Juan Pablo.</b></td></tr></table></div>
 <p><b>Subtotal ilustrativo sin doble conteo:</b> USD <b>170.000</b> con una estándar; <b>205.000</b> con una de lujo; <b>230.000</b> con ambas. No incluye filas sin monto. No es el desembolso inicial.</p>
-<h3 style="margin-top:16px">Ejemplo de un aporte de USD 100.000</h3>
+<h3>Ejemplo de un aporte de USD 100.000</h3>
 <div class="box">5.000 iniciales + 20.000 después + 40.000 a seis meses + 35.000 al entregar. Son <b>5.000 de caja al inicio</b>, 65.000 acumulados antes de la entrega y 35.000 contingentes. Dos contratos así dan 10.000 iniciales, no 200.000.</div>
-<h3 style="margin-top:16px">Dos relojes</h3>
+<h3>Dos relojes</h3>
 <div class="box">Fecha de arranque y tope del programa, por un lado; fecha de firma, habilitación y entrega de cada socio, por otro. Marzo de 2027 es el objetivo del sendero, no el inicio de todos los contratos. Si el programa arranca en diciembre de 2026 y dura 18 meses, vence en junio de 2028: quien firme en marzo tendría unos <b>15</b> meses, no 13. Para que queden 13, el tope sería <b>abril de 2028</b>. No ofrecer 18 ni 13 meses sin ruta crítica y fondos.</div>
-<h3 style="margin-top:16px">Fases</h3>
-<div class="sc"><table><tr><th>Fase</th><th>Hito de salida</th></tr>
-<tr><td>0. Titularidad y cierre</td><td>Derecho o uso y firmantes habilitados; caja mínima separada. Aportes solo si se cumplen condiciones y se desembolsan.</td></tr>
-<tr><td>1. Senderos (marzo de 2027, objetivo)</td><td>Albarradas, acceso, agua/baños y seguridad operativa. Pases USD 10 / 30 / 100 previstos.</td></tr>
-<tr><td>2. Primeras unidades y mejoras</td><td>Obra por tramos; cafetería, miradores, monumentos y camping en su fase.</td></tr>
-<tr><td>3. Colocaciones siguientes</td><td>Hitos, caja y demanda comprobados.</td></tr></table></div>
-<div class="box rules"><b>Seguridad bancaria y regla operativa:</b> diferenciar preaprobación, contrato de crédito con el aportante, obligación exigible entre privados y garantía bancaria a favor del proyecto. Una promesa de pedir crédito no financia la obra. No contemos con pagos contra entrega para concluir obras sin un respaldo válido.</div>
+<label class="field-label">Qué costos hay que confirmar y quién los cotiza<textarea data-k="c-budget-notes" data-acta="Anexo C · Caja y aportes" placeholder="Separar inversión, gastos legales, permisos, seguros, operación y contingencia…"></textarea></label>
+</div>
+<div class="switch-panel" id="c-capital" role="tabpanel" hidden>
+<h3>Meta comercial y mecanismo de capitalización</h3>
+<div class="value-pair">
+<div class="value-card"><span>Patrimonio actual indicado por César</span><strong>USD 211.000</strong><small>Valor aproximado de propiedad y parte de constitución/aportes, sujeto a desglose, titularidad y sustento.</small></div>
+<div class="value-card value-card-gold"><span>Colocación total objetivo</span><strong>USD 2.700.000</strong><small>12 × USD 100.000 + 6 × USD 250.000, si se colocan todas las unidades. Es meta comercial bruta, no valoración actual ni efectivo disponible.</small></div>
+</div>
+<div class="box"><h4>La decisión no es dividir USD 2,7 millones entre acciones</h4><p>Primero hay que definir qué entidad recibe cada aporte, qué activo o derecho adquiere el socio y cuál es la valoración de esa entidad en cada ronda. El precio de emisión y las participaciones deben seguir una regla aprobada previamente, no renegociarse cada vez que aparezca un nuevo inversionista.</p><ul>
+<li>Inventario y valoración sustentada de lo que ya existe.</li>
+<li>Capital inicial y participación de fundador claramente definidos.</li>
+<li>Emisión nueva o venta secundaria según el destino del dinero.</li>
+<li>Cap table o tabla de participaciones antes y después de cada ronda.</li>
+<li>Derecho de preferencia, dilución, mayorías y decisiones reservadas.</li>
+</ul></div>
+<label class="field-label">Modelo de rondas / tabla de participaciones que recomienda Juan Pablo<textarea data-k="c-capital-notes" data-acta="Anexo C · Modelo de capital y rondas" placeholder="Cómo se reconoce el valor actual, cómo se calcula cada emisión y cómo se trata a los socios que no aportan en la siguiente ronda…"></textarea></label>
+</div>
+</div>
 </section>
 
 <!-- D -->
@@ -388,13 +590,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 </main>
 
 <script>
-var P1=[{"t": "1. Asegurar el terreno (objetivo cero)", "w": ["Legal"], "q": "Juan Pablo, ¿qué derecho necesitamos asegurar sobre el terreno y cuál es la ruta más corta que podemos ejecutar?", "h": "Partamos de los documentos disponibles. Quiero distinguir lo que ya consta en el expediente de lo que todavía hay que adquirir o formalizar.", "c": ["Identifiquemos el derecho exacto, quién puede transferirlo y qué documentos faltan.", "Revisemos qué cubrirían los USD 45.000. Es una hipótesis, no un precio confirmado.", "Comparemos regularizar la sociedad existente con constituir una nueva. Comprar acciones no equivale a comprar el terreno."], "l": [["antecedentes", "Anexo A"], ["cifras", "Anexo C"]]}, {"t": "2. Separar activos, operación y marca", "w": ["Legal", "Tributario"], "q": "¿Qué estructura nos permite asegurar el terreno, incorporar socios y operar sin mezclar riesgos ni derechos?", "h": "Mi punto de partida es una sociedad para los activos, una operadora turística para Loja y la marca y la franquicia bajo mi control, fuera de la participación local. Revisemos juntos dónde conviene cambiar la estructura y por qué.", "c": ["Definamos cómo se incorpora el terreno: compra, aporte o derecho de uso.", "Aclaremos en qué sociedad participa el socio y con qué derechos. Evaluemos el alcance real de la separación y las garantías.", "Definamos quién licencia la marca y cómo contrata y factura Objetivo sus servicios, sin confundirlos con la licencia.", "Confirmemos qué hay que negociar con acreedores y qué obligaciones o gravámenes condicionan el cierre."], "l": [["marca", "Anexo B"], ["antecedentes", "Anexo A"]]}, {"t": "3. Abrir la conversación con el primer socio", "w": ["Legal", "Comercial"], "q": "Mientras cerramos la situación del terreno, ¿qué puedo presentar en privado y cuándo sería viable firmar o recibir fondos?", "c": ["Comparemos una expresión de interés no vinculante con un acuerdo condicionado. No son caja disponible.", "Definamos quién firma y recibe, qué condición habilita el pago y qué respaldo o devolución procede si no se cierra.", "Acordemos qué compra el socio: acciones nuevas, acciones existentes o un derecho contractual. Distingamos participación societaria de propiedad directa.", "Probemos el control y la protección del minoritario con 1, 6 y 18 aportes: votos, mayorías, preferencia y decisiones reservadas."], "l": [["cifras", "Anexo C"], ["marca", "Anexo B"]]}, {"t": "4. Responder al inversionista: ¿cuándo empiezo a ganar?", "w": ["Tributario", "Financiero", "Legal"], "q": "¿Cómo le explicamos a un socio cuándo podría recibir su primer pago, de dónde saldría y en cuánto tiempo podría recuperar su inversión?", "h": "No busco prometer una fecha ni un rendimiento. Quiero separar la fecha de aporte, el inicio de operación, el primer reparto posible y la recuperación del capital.", "c": ["Separemos el canon que cobra la sociedad de activos de lo que puede distribuir al socio, y de las utilidades de la operadora.", "Por cada escenario, anotemos ocupación y tarifas, costos, reservas, obligaciones e impuestos, y caja que quedaría disponible para distribuir.", "Acordemos quién valida los supuestos y quién autoriza un reparto. Incorporemos escenario bajo, base y alto sin retornos garantizados."], "l": [["proyecciones", "Anexo D"], ["cifras", "Anexo C"]]}, {"t": "5. Acordar el primer encargo profesional", "w": ["César", "Juan Pablo"], "q": "Juan Pablo, quiero contar contigo para este trabajo. ¿Qué alcance, honorarios y plazo propones para una primera fase que aclare la viabilidad legal y tributaria?", "h": "Hoy me gustaría acordar el alcance del encargo, no pedirte que resuelvas todo en la reunión. Una vez acordadas las condiciones, arrancamos con el diagnóstico y los pasos para incorporar al primer socio.", "c": ["Definamos entregable, documentos, responsable, presupuesto, forma de pago y fecha.", "Separemos honorarios de gastos de terceros y definamos qué requiere validar con el contador.", "Identifiquemos qué se cotiza en una segunda fase: estructuras, contratos, trámites y cierre con el primer socio."], "l": [["cifras", "Anexo C"]]}];
+var P1=[{"t": "1. Asegurar el terreno (objetivo cero)", "w": ["Legal"], "q": "Juan Pablo, ¿qué derecho necesitamos asegurar sobre el terreno y cuál es la ruta más corta que podemos ejecutar?", "h": "Partamos de los documentos disponibles. Quiero distinguir lo que ya consta en el expediente de lo que todavía hay que adquirir o formalizar.", "c": ["Identifiquemos el derecho exacto, quién puede transferirlo y qué documentos faltan.", "Revisemos qué cubrirían los USD 45.000. Es una hipótesis, no un precio confirmado.", "Comparemos regularizar la sociedad existente con constituir una nueva. Comprar acciones no equivale a comprar el terreno."], "l": [["antecedentes", "Anexo A"], ["cifras", "Anexo C"]]}, {"t": "2. Separar activos, operación y marca", "w": ["Tema central", "Legal", "Tributario"], "q": "¿Qué estructura jurídica recomienda Juan Pablo para separar los activos, la operación y la marca, reconocer el patrimonio actual y permitir futuras entradas de socios sin que cada ronda dependa de renegociar todo?", "h": "Esta es la decisión principal de la reunión. Mi hipótesis es una sociedad de activos Loja, una operadora turística Loja y la marca bajo mi titularidad, con contratos claros entre ellas. Necesito validar si esta separación es conveniente, qué forma jurídica debe tener cada parte, cómo se reconoce la referencia patrimonial de USD 211.000 y qué reglas deben quedar firmadas antes del primer inversionista.", "c": ["Definir titularidad del terreno y de cada activo, cómo se cierra la compra o se aporta el derecho, y cómo se sustenta el patrimonio actual aproximado de USD 211.000.", "Comparar cómo entra el primer socio: venta de acciones existentes, emisión de nuevas acciones/aumento de capital u otro instrumento; precisar a qué entidad llega el dinero y qué recibe el inversionista.", "Dejar por escrito las reglas de futuras rondas: valoración, precio por acción, porcentaje antes/después, derecho de preferencia y qué ocurre si un socio no participa en una nueva emisión.", "Acordar mayorías, decisiones reservadas, representación, transferencias, salida y solución de bloqueos; separar marca/licencia, operación y servicios de Objetivo, y pedir plazo, entregables y presupuesto de implementación."], "l": [["marca", "Anexo B · Estructura y capital"], ["cifras", "Anexo C · Ruta y presupuesto"]]}, {"t": "3. Abrir la conversación con el primer socio", "w": ["Legal", "Comercial"], "q": "Mientras cerramos la situación del terreno, ¿qué puedo presentar en privado y cuándo sería viable firmar o recibir fondos?", "c": ["Comparemos una expresión de interés no vinculante con un acuerdo condicionado. No son caja disponible.", "Definamos quién firma y recibe, qué condición habilita el pago y qué respaldo o devolución procede si no se cierra.", "Acordemos qué compra el socio: acciones nuevas, acciones existentes o un derecho contractual. Distingamos participación societaria de propiedad directa.", "Probemos el control y la protección del minoritario con 1, 6 y 18 aportes: votos, mayorías, preferencia y decisiones reservadas."], "l": [["cifras", "Anexo C"], ["marca", "Anexo B"]]}, {"t": "4. Responder al inversionista: ¿cuándo empiezo a ganar?", "w": ["Tributario", "Financiero", "Legal"], "q": "¿Cómo le explicamos a un socio cuándo podría recibir su primer pago, de dónde saldría y en cuánto tiempo podría recuperar su inversión?", "h": "No busco prometer una fecha ni un rendimiento. Quiero separar la fecha de aporte, el inicio de operación, el primer reparto posible y la recuperación del capital.", "c": ["Separemos el canon que cobra la sociedad de activos de lo que puede distribuir al socio, y de las utilidades de la operadora.", "Por cada escenario, anotemos ocupación y tarifas, costos, reservas, obligaciones e impuestos, y caja que quedaría disponible para distribuir.", "Acordemos quién valida los supuestos y quién autoriza un reparto. Incorporemos escenario bajo, base y alto sin retornos garantizados."], "l": [["proyecciones", "Anexo D"], ["cifras", "Anexo C"]]}, {"t": "5. Acordar el primer encargo profesional", "w": ["César", "Juan Pablo"], "q": "Juan Pablo, quiero contar contigo para este trabajo. ¿Qué alcance, honorarios y plazo propones para una primera fase que aclare la viabilidad legal y tributaria?", "h": "Hoy me gustaría acordar el alcance del encargo, no pedirte que resuelvas todo en la reunión. Una vez acordadas las condiciones, arrancamos con el diagnóstico y los pasos para incorporar al primer socio.", "c": ["Definamos entregable, documentos, responsable, presupuesto, forma de pago y fecha.", "Separemos honorarios de gastos de terceros y definamos qué requiere validar con el contador.", "Identifiquemos qué se cotiza en una segunda fase: estructuras, contratos, trámites y cierre con el primer socio."], "l": [["cifras", "Anexo C"]]}];
 var P2=[{"t": "6. Fechas, plazos y respaldo bancario", "w": ["Legal", "Financiero"], "q": "¿Qué plazo de entrega podríamos sostener y qué respaldo efectivo tendría cada desembolso?", "c": ["Distingamos tope del programa de fecha contractual por socio.", "Validemos ruta crítica y fondos antes de ofrecer plazos.", "Separemos cartas de interés, preaprobaciones, garantías y dinero disponible.", "Mantengamos los depósitos restringidos y pagos contra entrega separados de la caja libre."], "l": [["cifras", "Anexo C"]]}];
-var CIERRE=["Derecho sobre el terreno y documentos por validar", "Estructura, marca y contratos entre partes", "Qué podemos presentar y condiciones para recibir al primer socio", "Primer reparto posible, recuperación del capital y validación tributaria", "Primer encargo: entregable, honorarios, pagos y fecha", "Otros pendientes y próxima revisión"];
+var CIERRE=["Cierre de compra o derecho sobre el terreno", "Reconocimiento y soporte del patrimonio actual aproximado de USD 211.000", "Forma jurídica de activos, operadora y titularidad/licencia de marca", "Regla de futuras rondas: valoración, emisión, dilución y protección de socios", "Mayorías, decisiones reservadas y mecanismo para resolver bloqueos", "Cronograma y costo de constitución/ajustes/contratos antes del primer socio", "Habilitación de senderismo y apertura dentro del horizonte de 90 días", "Primer inversionista: documentos, condiciones y desembolso", "Primer reparto posible, recuperación del capital y validación tributaria"];
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function topic(o,i,p){var h='<details class="topic"'+(p==1&&i==0?' open':'')+'><summary><h3>'+esc(o.t)+'</h3>';
-if(p==1)h+='<span class="chip p1">Prioridad 1</span>';
-o.w.forEach(function(x){h+='<span class="chip">'+x+'</span>'});
+function topic(o,i,p){var isCore=p==1&&i==1;var h='<details class="topic'+(isCore?' topic-core':'')+'"'+(isCore?' open':'')+'><summary><h3>'+esc(o.t)+'</h3>';
+if(isCore)h+='<span class="chip corechip">Tema central</span>';
+else if(p==1)h+='<span class="chip p1">Prioridad 1</span>';
+o.w.forEach(function(x){if(x!=="Tema central")h+='<span class="chip">'+x+'</span>'});
 h+='</summary><div class="body"><p class="q">'+esc(o.q)+'</p>';
 if(o.h)h+='<p class="hyp">'+esc(o.h)+'</p>';
 o.c.forEach(function(x){h+='<label class="chk"><input type="checkbox"><span>'+esc(x)+'</span></label>'});
@@ -418,6 +621,19 @@ if(t0){tick();setInterval(tick,1000)}
 clk.onclick=function(){if(t0&&!confirm("¿Reiniciar el cronómetro?"))return;t0=Date.now();store.set("aroma-mesa-jp-t0",String(t0));tick();if(!window._i)window._i=setInterval(tick,1000)};
 document.addEventListener("click",function(e){if(e.target.classList.contains("mk")){var ts=e.target.parentNode.querySelector(".ts");
 ts.value=t0?fmt(Date.now()-t0):new Date().toTimeString().slice(0,5);ts.dispatchEvent(new Event("input"))}});
+
+// Pestañas internas de la mesa y de los anexos.
+document.querySelectorAll(".switcher").forEach(function(group){
+ var buttons=Array.from(group.querySelectorAll("[data-switch]"));
+ buttons.forEach(function(btn){btn.addEventListener("click",function(){
+  var target=btn.getAttribute("data-switch");
+  buttons.forEach(function(b){var active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-selected",active?"true":"false");});
+  var panels=group.nextElementSibling;
+  if(panels&&panels.classList.contains("switch-panels")){
+   panels.querySelectorAll(".switch-panel").forEach(function(panel){var active=panel.id===target;panel.classList.toggle("active",active);panel.hidden=!active;});
+  }
+ });});
+});
 
 var tabs=document.querySelectorAll(".tab"),links=document.querySelectorAll("#nav a");
 function route(){var h=location.hash.slice(1)||"guia";if(!document.getElementById(h))h="guia";
@@ -451,7 +667,8 @@ document.getElementById("acta").addEventListener("click",function(){
    checked.forEach(function(x){lines.push("Revisado: "+x);});lines.push("");
   }
  });
- document.querySelectorAll("[data-k=libres],[data-k=notaB],[data-k=retorno]").forEach(function(e){if(e.value.trim()){lines.push(({"libres":"Preguntas y notas generales","notaB":"Anexo B: estructura y marca","retorno":"Anexo D: retorno"})[e.dataset.k],e.value.trim(),"");}});
+ document.querySelectorAll("[data-acta]").forEach(function(e){if(e.value&&e.value.trim()){lines.push(e.dataset.acta+":",e.value.trim(),"");}});
+ document.querySelectorAll("[data-k=libres],[data-k=notaB],[data-k=retorno]").forEach(function(e){if(e.value.trim()&&!e.hasAttribute("data-acta")){lines.push(({"libres":"Preguntas y notas generales","notaB":"Anexo B: estructura y marca","retorno":"Anexo D: retorno"})[e.dataset.k]||e.dataset.k,e.value.trim(),"");}});
  document.querySelectorAll("#cierre tr").forEach(function(tr){var f=tr.querySelectorAll("input");if(f[0].value.trim()||f[1].value.trim())lines.push(tr.cells[0].textContent,"Responsable: "+f[0].value,"Entregable, costo y fecha: "+f[1].value,"");});
  if(lines.length===3)lines.push("No se han registrado notas ni acuerdos.");
  var u=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));download(u,"Aroma de Montaña - acuerdos.txt");setTimeout(function(){URL.revokeObjectURL(u);},15000);
